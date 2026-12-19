@@ -121,6 +121,11 @@ In Greek mythology, Iris is the personification of the rainbow and a messenger o
 name fit spectral flow cytometry: the rainbow stands for analysis that uses the full spectrum of light, and the
 messenger for carrying biological information out of many fluorescence signals.
 
+The logo shows Iris with a rainbow and a kingfisher. In Ovid's *Metamorphoses* (Book 11), Iris carries Juno's
+message in the story of Ceyx and Alcyone, who are turned into halcyons, birds traditionally identified with the
+kingfisher; the blue of a kingfisher's feathers is itself a structural colour, made by how the feather scatters
+light.
+
 ## Acknowledgements
 
 Irisflow builds on the work of many authors. Please cite the methods you use.
