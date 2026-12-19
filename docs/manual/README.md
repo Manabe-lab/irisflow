@@ -6,7 +6,7 @@ order. 日本語版は [ja/](ja/README.md) にあります。
 | | Chapter | |
 |---|---|---|
 | 1 | [Getting started](01-getting-started.md) | Start IrisFlow, open files, draw gates, read statistics, save |
-| 2 | Data and workspaces | *in preparation* |
+| 2 | [Data and workspaces](02-data-and-workspaces.md) | What can be opened, groups, keywords, saving, templates, where files go |
 | 3 | Plots and axes | *in preparation* |
 | 4 | Gates | *in preparation* |
 | 5 | Compensation | *in preparation* |
