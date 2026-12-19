@@ -115,6 +115,12 @@ cd backend
 The tests use synthetic FCS files (`backend/tests/synth.py`). Tests that compare with public data sets or with
 files that cannot be redistributed are skipped when those files are absent.
 
+## About the name
+
+In Greek mythology, Iris is the personification of the rainbow and a messenger of the gods. Both sides of the
+name fit spectral flow cytometry: the rainbow stands for analysis that uses the full spectrum of light, and the
+messenger for carrying biological information out of many fluorescence signals.
+
 ## Acknowledgements
 
 Irisflow builds on the work of many authors. Please cite the methods you use.
