@@ -1,0 +1,58 @@
+diff --git a/src/cluster.cc b/src/cluster.cc
+index 53f269c..d9e6353 100644
+--- a/src/cluster.cc
++++ b/src/cluster.cc
+@@ -84,18 +84,18 @@ namespace {
+ 
+ 		// Initialization and destruction
+ 		void init_RM(const Data_t* data) {
+-			center = Calloc(dim, Data_t);
++			center = R_Calloc(dim, Data_t);
+ 			memcpy(center, data, dim*sizeof(Data_t));
+ 
+ 			valid = true; merged = false;
+ 
+-			members = Calloc(1, const Data_t*);
++			members = R_Calloc(1, const Data_t*);
+ 			members[0]  = data;
+ 			num_members = 1;
+ 		}
+ 		void destroy() {
+-			center  = (Free(center), (Data_t*)0);
+-			members = (Free(members), (const Data_t**)0);
++			center  = (R_Free(center), (Data_t*)0);
++			members = (R_Free(members), (const Data_t**)0);
+ 			num_members = 0;
+ 		}
+ 
+@@ -159,7 +159,7 @@ namespace {
+ 		void merge_in(ACluster& rhs) {
+ 			rhs.merged = true; rhs.valid = false;
+ 
+-			members = Realloc(members, num_members+rhs.num_members, const Data_t*);
++			members = R_Realloc(members, num_members+rhs.num_members, const Data_t*);
+ 			memcpy(members+num_members, rhs.members, rhs.num_members*sizeof(Data_t*));
+ 			num_members += rhs.num_members;
+ 	    
+@@ -201,7 +201,7 @@ namespace {
+     cluster(const Data_t* data, size_t obs, size_t dim, size_t k, Idx_t* assgn) {
+ 		ACluster::init_global(dim);
+ 
+-		R::auto_ptr<ACluster> c_ap(Calloc(obs, ACluster));
++		R::auto_ptr<ACluster> c_ap(R_Calloc(obs, ACluster));
+ 		ACluster *c_beg = c_ap.get(), *c_end = c_beg + obs;
+ 		for (size_t i=0; i<obs; i++)  // Initialize clusters for row major data
+ 			c_beg[i].init_RM(&data[i*dim]);
+diff --git a/src/util.h b/src/util.h
+index 7d4c4dc..029b6f7 100644
+--- a/src/util.h
++++ b/src/util.h
+@@ -16,7 +16,7 @@ namespace R {
+ 	typedef T element_type;
+ 
+ 	explicit auto_ptr(T* p=0) : P(p) {}
+-	~auto_ptr() { if (P) Free(P); }
++	~auto_ptr() { if (P) R_Free(P); }
+ 
+ 	T* get() const { return P; }
+ 	T* release() { T* P_l = P; P = 0; return P_l; }
