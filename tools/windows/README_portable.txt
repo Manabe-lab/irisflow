@@ -4,9 +4,9 @@ IrisFlow - portable version for Windows (64-bit)
 日本語
 ------
 1. この zip をどこかのフォルダに展開します(展開前に、zip のプロパティで「許可する」に
-   チェックを入れてください)。パスが長いと失敗することがあるので、C:\Irisflow のような
+   チェックを入れてください)。パスが長いと失敗することがあるので、C:\IrisFlow のような
    短い場所を勧めます。
-2. Irisflow.bat をダブルクリックします。黒いウィンドウが開き、少ししてブラウザに
+2. IrisFlow.bat をダブルクリックします。黒いウィンドウが開き、少ししてブラウザに
    IrisFlow が表示されます。初回の起動は数十秒かかることがあります。
 3. 終わるときは、黒いウィンドウを閉じます。保存していない解析は失われるので、先に
    「ファイル → 保存…」で保存してください。
@@ -18,8 +18,8 @@ R を使う機能(バッチ補正の一部、PeacoQC など)は、この版に�
 English
 -------
 1. Unzip to a folder (tick "Unblock" in the zip's Properties first). A short path such as
-   C:\Irisflow is recommended.
-2. Double-click Irisflow.bat. A console window opens and, after a moment, IrisFlow appears in
+   C:\IrisFlow is recommended.
+2. Double-click IrisFlow.bat. A console window opens and, after a moment, IrisFlow appears in
    the browser. The first start can take some tens of seconds.
 3. To quit, close the console window. Work that was not saved is lost: save first with
    File > Save.

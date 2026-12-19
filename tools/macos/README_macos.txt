@@ -2,11 +2,11 @@ IrisFlow for macOS (Apple silicon: M1 or later)
 ===============================================
 
 [日本語]
-1. zip を展開し、Irisflow.app を「アプリケーション」フォルダへ移します。
+1. zip を展開し、IrisFlow.app を「アプリケーション」フォルダへ移します。
 2. 初回だけ、「ターミナル」で次の 1 行を実行します(Apple の署名がないアプリのため)。
-       xattr -dr com.apple.quarantine /Applications/Irisflow.app
+       xattr -dr com.apple.quarantine /Applications/IrisFlow.app
    これをしないと「開けません」「壊れています」と表示されます。
-3. Irisflow.app をダブルクリックすると、少ししてブラウザで IrisFlow が開きます
+3. IrisFlow.app をダブルクリックすると、少ししてブラウザで IrisFlow が開きます
    (初回は数十秒かかることがあります)。もう一度アイコンを押すと、起動中なら
    ブラウザだけが開きます。
 4. 終わるときは、「ファイル → 保存…」で保存してから、ブラウザの IrisFlow のタブを
@@ -18,14 +18,14 @@ IrisFlow for macOS (Apple silicon: M1 or later)
 - R を使う機能(バッチ補正の一部、PeacoQC など)は、この版には入っていません。
 - PhenoGraph のクラスタリングは Intel 用のプログラムを使うため、Rosetta 2 が必要です
   (入っていなければ、ターミナルで softwareupdate --install-rosetta)。
-- うまく起動しないときは ~/Library/Logs/Irisflow.log を見てください。
+- うまく起動しないときは ~/Library/Logs/IrisFlow.log を見てください。
 
 [English]
-1. Unzip and move Irisflow.app to the Applications folder.
+1. Unzip and move IrisFlow.app to the Applications folder.
 2. Once, run this line in Terminal (the app is not signed by Apple):
-       xattr -dr com.apple.quarantine /Applications/Irisflow.app
+       xattr -dr com.apple.quarantine /Applications/IrisFlow.app
    Without it macOS says the app "cannot be opened" or "is damaged".
-3. Double-click Irisflow.app: after a moment IrisFlow opens in your browser (the first
+3. Double-click IrisFlow.app: after a moment IrisFlow opens in your browser (the first
    start can take some tens of seconds). Starting it again while it runs just opens
    the browser.
 4. To quit, save with File > Save, then close the IrisFlow tab. IrisFlow stops by itself
@@ -36,4 +36,4 @@ IrisFlow for macOS (Apple silicon: M1 or later)
 - The features that use R (some batch corrections, PeacoQC and others) are not part of this version.
 - PhenoGraph clustering uses a program built for Intel, so it needs Rosetta 2
   (if it is not installed: softwareupdate --install-rosetta in Terminal).
-- If it does not start, see ~/Library/Logs/Irisflow.log.
+- If it does not start, see ~/Library/Logs/IrisFlow.log.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds Irisflow.app for macOS on Apple silicon (arm64), on Linux.
+# Builds IrisFlow.app for macOS on Apple silicon (arm64), on Linux.
 #
 #   tools/macos/build_macos.sh [build-dir]
 #
@@ -20,7 +20,7 @@ PIP="$ROOT/.venv/bin/python -m pip"
 
 echo "IrisFlow $VERSION (macOS arm64) -> $BUILD"
 mkdir -p "$BUILD/downloads/wheels" "$BUILD/pure" "$ROOT/dist"
-APP="$BUILD/Irisflow.app"
+APP="$BUILD/IrisFlow.app"
 rm -rf -- "$APP"
 RES="$APP/Contents/Resources"
 mkdir -p "$APP/Contents/MacOS" "$RES/app"
@@ -63,8 +63,8 @@ cp -r "$ROOT/backend/cytowb" "$RES/app/cytowb"
 find "$RES/app" -name __pycache__ -type d -prune -exec rm -rf -- {} +
 cp "$ROOT/README.md" "$RES/README.md"
 (cd "$ROOT" && git rev-parse --short HEAD 2>/dev/null || echo unknown) > "$RES/app/BUILD"
-cp "$ROOT/tools/macos/Irisflow.sh" "$APP/Contents/MacOS/Irisflow"
-chmod 755 "$APP/Contents/MacOS/Irisflow"
+cp "$ROOT/tools/macos/IrisFlow.sh" "$APP/Contents/MacOS/IrisFlow"
+chmod 755 "$APP/Contents/MacOS/IrisFlow"
 "$ROOT/.venv/bin/python" -c "
 from PIL import Image
 im = Image.open('$ROOT/frontend/public/logo.png').convert('RGBA').resize((1024, 1024), Image.LANCZOS)
@@ -73,10 +73,10 @@ im.save('$RES/irisflow.icns')
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@MINOS@/$MINOS/g" "$ROOT/tools/macos/Info.plist" > "$APP/Contents/Info.plist"
 
 # 4. Zip (keeps the symbolic links and the executable bits of the bundle)
-OUT="$ROOT/dist/Irisflow-$VERSION-macos-arm64.zip"
+OUT="$ROOT/dist/IrisFlow-$VERSION-macos-arm64.zip"
 rm -f -- "$OUT"
 cp "$ROOT/tools/macos/README_macos.txt" "$BUILD/README_macos.txt"
-(cd "$BUILD" && zip -q -r -y -9 "$OUT" Irisflow.app README_macos.txt)
+(cd "$BUILD" && zip -q -r -y -9 "$OUT" IrisFlow.app README_macos.txt)
 echo "minimum macOS: $MINOS"
 ls -la "$OUT"
 sha256sum "$OUT"

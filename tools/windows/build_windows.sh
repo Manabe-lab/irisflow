@@ -26,7 +26,7 @@ PIP="$ROOT/.venv/bin/python -m pip"
 
 echo "IrisFlow $VERSION (Windows) -> $BUILD"
 mkdir -p "$BUILD/downloads/python" "$BUILD/downloads/wheels" "$BUILD/pure" "$ROOT/dist"
-STAGE="$BUILD/Irisflow"
+STAGE="$BUILD/IrisFlow"
 rm -rf -- "$STAGE"
 mkdir -p "$STAGE/python" "$STAGE/app"
 
@@ -69,7 +69,7 @@ cp -r "$ROOT/backend/cytowb" "$STAGE/app/cytowb"
 find "$STAGE/app" -name __pycache__ -type d -prune -exec rm -rf -- {} +
 cp "$ROOT/README.md" "$STAGE/README.md"
 (cd "$ROOT" && git rev-parse --short HEAD 2>/dev/null || echo unknown) > "$STAGE/app/BUILD"
-sed 's/$/\r/' "$ROOT/tools/windows/Irisflow.bat" > "$STAGE/Irisflow.bat"   # Windows line endings
+sed 's/$/\r/' "$ROOT/tools/windows/IrisFlow.bat" > "$STAGE/IrisFlow.bat"   # Windows line endings
 "$ROOT/.venv/bin/python" -c "
 from PIL import Image
 im = Image.open('$ROOT/frontend/public/logo.png').convert('RGBA')
@@ -77,12 +77,12 @@ im.save('$STAGE/irisflow.ico', sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (6
 "
 
 # 4. The installer
-OUT="$ROOT/dist/Irisflow-$VERSION-setup.exe"
+OUT="$ROOT/dist/IrisFlow-$VERSION-setup.exe"
 "$MAKENSIS" -V2 -DVERSION="$VERSION" -DSTAGE="$STAGE" -DOUTFILE="$OUT" "$ROOT/tools/windows/irisflow.nsi"
 
 # 5. The portable version: the same folder as a zip, plus a short how-to
 sed 's/$/\r/' "$ROOT/tools/windows/README_portable.txt" > "$STAGE/README_portable.txt"
-ZIPOUT="$ROOT/dist/Irisflow-$VERSION-portable.zip"
+ZIPOUT="$ROOT/dist/IrisFlow-$VERSION-portable.zip"
 rm -f -- "$ZIPOUT"
 (cd "$BUILD" && zip -q -r -9 "$ZIPOUT" IrisFlow)
 rm -f -- "$STAGE/README_portable.txt"

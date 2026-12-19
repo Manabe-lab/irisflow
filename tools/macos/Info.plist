@@ -9,7 +9,7 @@
   <key>CFBundleIdentifier</key>
   <string>app.irisflow.Irisflow</string>
   <key>CFBundleExecutable</key>
-  <string>Irisflow</string>
+  <string>IrisFlow</string>
   <key>CFBundleIconFile</key>
   <string>irisflow</string>
   <key>CFBundlePackageType</key>

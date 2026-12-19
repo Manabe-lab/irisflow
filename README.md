@@ -101,8 +101,8 @@ Linux:
 
 ```bash
 cd frontend && npm run build && cd ..
-tools/windows/build_windows.sh     # dist/Irisflow-<version>-setup.exe and -portable.zip (needs makensis)
-tools/macos/build_macos.sh         # dist/Irisflow-<version>-macos-arm64.zip (Apple silicon, not signed)
+tools/windows/build_windows.sh     # dist/IrisFlow-<version>-setup.exe and -portable.zip (needs makensis)
+tools/macos/build_macos.sh         # dist/IrisFlow-<version>-macos-arm64.zip (Apple silicon, not signed)
 ```
 
 ## Tests

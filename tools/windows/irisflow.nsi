@@ -10,8 +10,8 @@ RequestExecutionLevel user
 
 Name "IrisFlow ${VERSION}"
 OutFile "${OUTFILE}"
-InstallDir "$LOCALAPPDATA\Programs\Irisflow"
-InstallDirRegKey HKCU "Software\Irisflow" "InstallDir"
+InstallDir "$LOCALAPPDATA\Programs\IrisFlow"
+InstallDirRegKey HKCU "Software\IrisFlow" "InstallDir"
 BrandingText "IrisFlow ${VERSION}"
 
 VIProductVersion "${VERSION}.0"
@@ -24,7 +24,7 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "IrisFlow"
 !define MUI_ICON "${STAGE}\irisflow.ico"
 !define MUI_UNICON "${STAGE}\irisflow.ico"
 !define MUI_ABORTWARNING
-!define MUI_FINISHPAGE_RUN "$INSTDIR\Irisflow.bat"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\IrisFlow.bat"
 !define MUI_FINISHPAGE_RUN_TEXT "$(RunNow)"
 
 !insertmacro MUI_PAGE_WELCOME
@@ -54,15 +54,15 @@ Section "IrisFlow" SecMain
   RMDir /r "$INSTDIR\app"
   File /r "${STAGE}\*.*"
 
-  WriteRegStr HKCU "Software\Irisflow" "InstallDir" "$INSTDIR"
+  WriteRegStr HKCU "Software\IrisFlow" "InstallDir" "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   CreateDirectory "$SMPROGRAMS\IrisFlow"
-  CreateShortcut "$SMPROGRAMS\IrisFlow\IrisFlow.lnk" "$INSTDIR\Irisflow.bat" "" "$INSTDIR\irisflow.ico" 0 SW_SHOWMINIMIZED
+  CreateShortcut "$SMPROGRAMS\IrisFlow\IrisFlow.lnk" "$INSTDIR\IrisFlow.bat" "" "$INSTDIR\irisflow.ico" 0 SW_SHOWMINIMIZED
   CreateShortcut "$SMPROGRAMS\IrisFlow\Uninstall IrisFlow.lnk" "$INSTDIR\Uninstall.exe"
-  CreateShortcut "$DESKTOP\IrisFlow.lnk" "$INSTDIR\Irisflow.bat" "" "$INSTDIR\irisflow.ico" 0 SW_SHOWMINIMIZED
+  CreateShortcut "$DESKTOP\IrisFlow.lnk" "$INSTDIR\IrisFlow.bat" "" "$INSTDIR\irisflow.ico" 0 SW_SHOWMINIMIZED
 
-  !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\Irisflow"
+  !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\IrisFlow"
   WriteRegStr HKCU "${UNINST}" "DisplayName" "IrisFlow"
   WriteRegStr HKCU "${UNINST}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNINST}" "Publisher" "IrisFlow"
@@ -79,7 +79,7 @@ Section "Uninstall"
   RMDir /r "$INSTDIR\app"
   RMDir /r "$INSTDIR\docs"
   RMDir /r "$INSTDIR\tools"
-  Delete "$INSTDIR\Irisflow.bat"
+  Delete "$INSTDIR\IrisFlow.bat"
   Delete "$INSTDIR\README.md"
   Delete "$INSTDIR\irisflow.ico"
   Delete "$INSTDIR\Uninstall.exe"
@@ -88,6 +88,6 @@ Section "Uninstall"
   Delete "$SMPROGRAMS\IrisFlow\IrisFlow.lnk"
   Delete "$SMPROGRAMS\IrisFlow\Uninstall IrisFlow.lnk"
   RMDir "$SMPROGRAMS\IrisFlow"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Irisflow"
-  DeleteRegKey HKCU "Software\Irisflow"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\IrisFlow"
+  DeleteRegKey HKCU "Software\IrisFlow"
 SectionEnd
