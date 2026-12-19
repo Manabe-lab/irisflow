@@ -88,8 +88,8 @@ class Page:
         await self.cmd("Input.insertText", text=text); await asyncio.sleep(0.2)
 
     async def choose(self, idx, text):
-        """Choose an option of the idx-th visible <select> (on the main screen: 1 = Y axis, 2 = X axis)."""
-        await self.js("(()=>{const s=[...document.querySelectorAll('select')].filter(e=>e.offsetParent)[%d]; const o=[...s.options].find(o=>o.textContent===%s); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,o.value); s.dispatchEvent(new Event('change',{bubbles:true})); return 1})()" % (idx, json.dumps(text)))
+        """Choose an option, by its text or its value, of the idx-th visible <select> (main screen: 1 = Y axis, 2 = X axis)."""
+        await self.js("(()=>{const s=[...document.querySelectorAll('select')].filter(e=>e.offsetParent)[%d]; const o=[...s.options].find(o=>o.textContent===%s||o.value===%s); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,o.value); s.dispatchEvent(new Event('change',{bubbles:true})); return 1})()" % (idx, json.dumps(text), json.dumps(text)))
 
     async def open_demo(self):
         """File > Open / Add: the four synthetic files."""
@@ -98,10 +98,13 @@ class Page:
         await self.js("(()=>{const i=document.querySelector('.path-row input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,%s); i.dispatchEvent(new Event('input',{bubbles:true})); i.form.requestSubmit(); return 1})()" % json.dumps(str(DATA)))
         await self.until("[...document.querySelectorAll('button.entry')].some(e=>e.textContent.includes('Control_1.fcs'))", 15)
         await self.click(_L["addall"]); await self.until("document.querySelectorAll('.row.sample').length>=4", 30); await asyncio.sleep(2)
+        # the panels under the plot closed (the browser profile remembers them), so that the whole plot is in view
+        await self.js("[...document.querySelectorAll('button,summary')].filter(e=>e.offsetParent&&/^▾/.test(e.textContent.trim())&&e.textContent.length<60).forEach(e=>e.click())")
+        await asyncio.sleep(0.8)
 
 
 def run(body, size="1400,900"):
-    """Write the data, open the screen in LANG with the bottom panels closed, then run `await body(page)`."""
+    """Write the data, open the screen in LANG, then run `await body(page)`."""
     DATA.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     for i, name in enumerate(["Control_1", "Control_2", "Treated_1", "Treated_2"]):
         if not (DATA / f"{name}.fcs").exists():
@@ -137,7 +140,6 @@ def run(body, size="1400,900"):
             await p.cmd("Page.navigate", url=URL + "/"); await p.until("document.querySelector('.status')!==null"); await asyncio.sleep(1)
             if await p.js(f"[...document.querySelectorAll('button')].some(e=>e.textContent.trim()==={json.dumps(_L['switch'])})"):
                 await p.click(_L["switch"], "button", wait=2)   # the button shows the other language
-            await p.js("[...document.querySelectorAll('button,summary')].filter(e=>e.offsetParent&&/^▾/.test(e.textContent.trim())&&e.textContent.length<60).forEach(e=>e.click())")
             await body(p)
 
     try:

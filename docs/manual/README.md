@@ -7,7 +7,7 @@ order. 日本語版は [ja/](ja/README.md) にあります。
 |---|---|---|
 | 1 | [Getting started](01-getting-started.md) | Start IrisFlow, open files, draw gates, read statistics, save |
 | 2 | [Data and workspaces](02-data-and-workspaces.md) | What can be opened, groups, keywords, saving, templates, where files go |
-| 3 | Plots and axes | *in preparation* |
+| 3 | [Plots and axes](03-plots-and-axes.md) | Parameters, displays, colour by population, axis scaling, histograms, several plots |
 | 4 | Gates | *in preparation* |
 | 5 | Compensation | *in preparation* |
 | 6 | Spectral unmixing | *in preparation* |
