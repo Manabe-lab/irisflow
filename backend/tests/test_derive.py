@@ -577,7 +577,7 @@ def test_methods_text(two):
     titles = [s["title"] for s in out["sections"]]
     assert titles[0] == "Software" and {"Compensation", "Axis transforms", "Gating", "Statistics"} <= set(titles)
     text = out["text"]
-    assert f"Irisflow {__version__}" in text and "2 FCS files" in text and "FlowUtils" in text
+    assert f"IrisFlow {__version__}" in text and "2 FCS files" in text and "FlowUtils" in text
     assert "stored in the FCS file by the acquisition software (2 samples)" in text
     assert "- Cells: rectangle, FSC-A × SSC-A" in text and f"sample {a.name}" in text
     assert "the median" in text and "MAD × 1.4826" in text and "geometric" not in text  # only the statistics in use

@@ -48,7 +48,7 @@ FAILED_LOGINS, LOCK_SECONDS = 5, 60.0  # after this many wrong passwords in a ro
 _NAME = re.compile(r"^[^\W_][\w.\-]{0,31}$")  # letters and digits of any script, then also _ . -; 1 to 32 characters
 _SID = re.compile(r"^[0-9a-f]{32}$")
 # Names nobody can register (compared without regard to case). "lab" is the shared account of the lab (the one the
-# public address asks for before Irisflow's own login): a personal account of that name would be mistaken for it.
+# public address asks for before IrisFlow's own login): a personal account of that name would be mistaken for it.
 # More can be added with CYTOWB_RESERVED_NAMES=name1,name2.
 RESERVED_NAMES = {"lab"}
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the Windows versions of Irisflow on Linux: an installer (Irisflow-<version>-setup.exe) and a
+# Builds the Windows versions of IrisFlow on Linux: an installer (IrisFlow-<version>-setup.exe) and a
 # portable zip.
 #
 #   tools/windows/build_windows.sh [build-dir]
@@ -24,7 +24,7 @@ VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' "$ROOT/backend/cytowb/__init__
 PIP="$ROOT/.venv/bin/python -m pip"
 [ -f "$ROOT/backend/cytowb/static/index.html" ] || { echo "build the screen first: cd frontend && npm run build" >&2; exit 1; }
 
-echo "Irisflow $VERSION (Windows) -> $BUILD"
+echo "IrisFlow $VERSION (Windows) -> $BUILD"
 mkdir -p "$BUILD/downloads/python" "$BUILD/downloads/wheels" "$BUILD/pure" "$ROOT/dist"
 STAGE="$BUILD/Irisflow"
 rm -rf -- "$STAGE"
@@ -60,7 +60,7 @@ $PIP download -q --only-binary=:all: --platform win_amd64 --python-version 3.12 
 $PIP install -q --no-index --find-links "$BUILD/downloads/wheels" --find-links "$BUILD/pure" --only-binary=:all: --platform win_amd64 --python-version 3.12 \
     --implementation cp --abi cp312 --abi abi3 --abi none --upgrade --target "$STAGE/python/Lib/site-packages" -r "$REQ" -c "$BUILD/constraints.txt"
 rm -rf -- "$STAGE/python/Lib/site-packages/bin"
-# the libraries' own test suites are not needed to run Irisflow; removing them saves space and keeps
+# the libraries' own test suites are not needed to run IrisFlow; removing them saves space and keeps
 # paths well below Windows' 260-character limit
 find "$STAGE/python/Lib/site-packages" -mindepth 2 -type d -name tests -prune -exec rm -rf -- {} +
 
@@ -84,7 +84,7 @@ OUT="$ROOT/dist/Irisflow-$VERSION-setup.exe"
 sed 's/$/\r/' "$ROOT/tools/windows/README_portable.txt" > "$STAGE/README_portable.txt"
 ZIPOUT="$ROOT/dist/Irisflow-$VERSION-portable.zip"
 rm -f -- "$ZIPOUT"
-(cd "$BUILD" && zip -q -r -9 "$ZIPOUT" Irisflow)
+(cd "$BUILD" && zip -q -r -9 "$ZIPOUT" IrisFlow)
 rm -f -- "$STAGE/README_portable.txt"
 
 ls -la "$OUT" "$ZIPOUT"

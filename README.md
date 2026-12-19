@@ -1,14 +1,14 @@
-<p align="center"><img src="docs/assets/irisflow-logo.png" alt="Irisflow" width="420"></p>
+<p align="center"><img src="docs/assets/irisflow-logo.png" alt="IrisFlow" width="420"></p>
 
-# Irisflow
+# IrisFlow
 
-Irisflow is an open-source application for analysing flow cytometry data: gating, compensation, spectral
+IrisFlow is an open-source application for analysing flow cytometry data: gating, compensation, spectral
 unmixing, statistics, figures and high-dimensional analysis. It runs on your own computer in a web browser, or on a
 server for a whole laboratory. The interface is available in English and Japanese.
 
-<p align="center"><img src="docs/assets/screenshot.png" alt="Irisflow: a quadrant gate on a population (synthetic data)" width="900"></p>
+<p align="center"><img src="docs/assets/screenshot.png" alt="IrisFlow: a quadrant gate on a population (synthetic data)" width="900"></p>
 
-Irisflow is under active development (version 0.1.1). It is a research tool and is not intended for clinical or
+IrisFlow is under active development (version 0.1.1). It is a research tool and is not intended for clinical or
 diagnostic use.
 
 ## Features
@@ -45,7 +45,7 @@ diagnostic use.
 - Import: FlowJo workspace files (`.wsp`, `.flowjo`), BD FACSDiva experiments (XML)
 - Export: workspace, template and ACS files (`.wsp`, `.wspt`, `.acs`), Gating-ML 2.0
 
-The algorithms are the published implementations (see [Acknowledgements](#acknowledgements)); Irisflow does not
+The algorithms are the published implementations (see [Acknowledgements](#acknowledgements)); IrisFlow does not
 reimplement them.
 
 ## Install and run
@@ -62,7 +62,7 @@ python3 -m venv .venv
 cd frontend && npm install && npm run build && cd ..          # writes backend/cytowb/static/
 
 cd backend
-../.venv/bin/python -m cytowb.app --browser                   # opens Irisflow in the default browser
+../.venv/bin/python -m cytowb.app --browser                   # opens IrisFlow in the default browser
 ```
 
 To run it as a server without opening a window:
@@ -129,7 +129,7 @@ made by how the feather scatters light.
 
 ## Acknowledgements
 
-Irisflow builds on the work of many authors. Please cite the methods you use.
+IrisFlow builds on the work of many authors. Please cite the methods you use.
 
 - FCS reading, gating XML, transforms: [FlowKit / FlowIO / FlowUtils](https://github.com/whitews/FlowKit) (White et al. 2021)
 - UMAP: umap-learn (McInnes, Healy, Melville 2018) · t-SNE: openTSNE (Poličar et al. 2024) ·
@@ -146,14 +146,14 @@ licence (see the `LICENSE` file in that folder).
 ## Trademarks
 
 All product and company names are trademarks of their respective owners. They are named here only to describe
-which files Irisflow can read and write. Irisflow is an independent project and is not affiliated with, endorsed
+which files IrisFlow can read and write. IrisFlow is an independent project and is not affiliated with, endorsed
 by or supported by any of these companies.
 
 ## Licence
 
 Copyright (C) 2026 Ichiro Manabe.
 
-Irisflow is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+IrisFlow is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
 License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any
 later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
 implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).

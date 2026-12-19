@@ -1813,7 +1813,7 @@ def test_table_summary_control_labels_methods_api(engine, tmp_path):
     df = pd.read_csv(io.BytesIO(client.get(f"/api/samples/{ids[0]}/export?format=csv&membership=true").content))
     assert df.columns[-1] == "Cells" and set(df["Cells"].unique()) <= {0, 1} and 0 < df["Cells"].sum() < len(df)
     m = client.get(f"/api/methods?lang=en&sample={ids[0]}").json()
-    assert "Irisflow" in m["text"] and "CD4 x (BV421-A)" not in m["text"] and "- Cells: rectangle, FSC-A × SSC-A" in m["text"]
+    assert "IrisFlow" in m["text"] and "CD4 x (BV421-A)" not in m["text"] and "- Cells: rectangle, FSC-A × SSC-A" in m["text"]
     assert client.get("/api/methods?lang=ja").json()["sections"][0]["title"] == "ソフトウェア"
 
 

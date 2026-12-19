@@ -157,8 +157,8 @@ export function ExportDialog({ app, members, onState, onNotice, onClose }: {
                 </div>
               )}
               <div className="muted export-preview" aria-label={lbl("連結のプレビュー")}>{sets.map((s) => pick(`${s.name}(${s.samples.length} サンプル)`, `${s.name} (${s.samples.length} samples)`)).join(" / ") || lbl("サンプルを選んでください")}</div>
-              <Help>{pick(<>値は元のファイルのまま(補正前)で、補正行列を引き継ぎます。測定項目や補正行列が違うサンプルは連結できません。新しいサンプルは Irisflow の derived フォルダに作られ、グループ「Concatenated」に入ります。連結すると「取り消す」の履歴は消えます。</>,
-                <>The values are kept as in the original files (uncompensated) and the compensation matrix is carried over. Samples with different parameters or different compensation matrices cannot be concatenated. The new samples are created in the derived folder of Irisflow and put in the group &quot;Concatenated&quot;. Concatenating clears the Undo history.</>)}</Help>
+              <Help>{pick(<>値は元のファイルのまま(補正前)で、補正行列を引き継ぎます。測定項目や補正行列が違うサンプルは連結できません。新しいサンプルは IrisFlow の derived フォルダに作られ、グループ「Concatenated」に入ります。連結すると「取り消す」の履歴は消えます。</>,
+                <>The values are kept as in the original files (uncompensated) and the compensation matrix is carried over. Samples with different parameters or different compensation matrices cannot be concatenated. The new samples are created in the derived folder of IrisFlow and put in the group &quot;Concatenated&quot;. Concatenating clears the Undo history.</>)}</Help>
             </>}
             {error && <div className="modal-error">{error}</div>}
           </div>

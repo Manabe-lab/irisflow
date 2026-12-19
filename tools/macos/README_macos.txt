@@ -1,4 +1,4 @@
-Irisflow for macOS (Apple silicon: M1 or later)
+IrisFlow for macOS (Apple silicon: M1 or later)
 ===============================================
 
 [日本語]
@@ -6,11 +6,11 @@ Irisflow for macOS (Apple silicon: M1 or later)
 2. 初回だけ、「ターミナル」で次の 1 行を実行します(Apple の署名がないアプリのため)。
        xattr -dr com.apple.quarantine /Applications/Irisflow.app
    これをしないと「開けません」「壊れています」と表示されます。
-3. Irisflow.app をダブルクリックすると、少ししてブラウザで Irisflow が開きます
+3. Irisflow.app をダブルクリックすると、少ししてブラウザで IrisFlow が開きます
    (初回は数十秒かかることがあります)。もう一度アイコンを押すと、起動中なら
    ブラウザだけが開きます。
-4. 終わるときは、「ファイル → 保存…」で保存してから、ブラウザの Irisflow のタブを
-   閉じます。タブを閉じて 10 分たつと、Irisflow は自動で終了します。そのとき開いて
+4. 終わるときは、「ファイル → 保存…」で保存してから、ブラウザの IrisFlow のタブを
+   閉じます。タブを閉じて 10 分たつと、IrisFlow は自動で終了します。そのとき開いて
    いた解析は、保存済みのワークスペースの隣の自動保存か、
    ~/Irisflow/workspaces/closed_<日時>.autosave.cwb に残ります。
 
@@ -25,10 +25,10 @@ Irisflow for macOS (Apple silicon: M1 or later)
 2. Once, run this line in Terminal (the app is not signed by Apple):
        xattr -dr com.apple.quarantine /Applications/Irisflow.app
    Without it macOS says the app "cannot be opened" or "is damaged".
-3. Double-click Irisflow.app: after a moment Irisflow opens in your browser (the first
+3. Double-click Irisflow.app: after a moment IrisFlow opens in your browser (the first
    start can take some tens of seconds). Starting it again while it runs just opens
    the browser.
-4. To quit, save with File > Save, then close the Irisflow tab. Irisflow stops by itself
+4. To quit, save with File > Save, then close the IrisFlow tab. IrisFlow stops by itself
    10 minutes after the tab was closed. What was open then is kept in the automatic save
    next to the saved workspace, or in ~/Irisflow/workspaces/closed_<time>.autosave.cwb.
 

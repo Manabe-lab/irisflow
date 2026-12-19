@@ -95,8 +95,8 @@ def _compensation(engine: Engine, samples: list[Sample], en: bool) -> list[str]:
                    else f"蛍光補正には、取得ソフトウェアが FCS ファイルに書き込んだ補正行列($SPILLOVER)を用いた({n('file')})。")
     if kinds["other"]:
         wiz = engine.comp_wizard
-        how = ((f"a matrix computed in Irisflow from {len(wiz['controls'])} single-stained controls" if en else f"単染色コントロール {len(wiz['controls'])} 本から Irisflow で計算した行列") if wiz
-               else ("a matrix that differs from the one stored in the file (edited or imported in Irisflow)" if en else "ファイルのものとは異なる行列(Irisflow で編集または取り込んだもの)"))
+        how = ((f"a matrix computed in IrisFlow from {len(wiz['controls'])} single-stained controls" if en else f"単染色コントロール {len(wiz['controls'])} 本から IrisFlow で計算した行列") if wiz
+               else ("a matrix that differs from the one stored in the file (edited or imported in IrisFlow)" if en else "ファイルのものとは異なる行列(IrisFlow で編集または取り込んだもの)"))
         out.append(f"Fluorescence was compensated with {how} ({n('other')})." if en else f"蛍光補正には、{how}を用いた({n('other')})。")
     if kinds["off"]:
         out.append(f"No compensation was applied to {n('off')} (a matrix is present but switched off)." if en else f"{n('off')}では蛍光補正を適用していない(行列はあるが無効)。")
@@ -112,8 +112,8 @@ def _compensation(engine: Engine, samples: list[Sample], en: bool) -> list[str]:
         if extra.get("method"):
             tail = (f"; in addition by the method \"{extra['method']}\" ({extra.get('version') or 'version not recorded'})" if en
                     else f"。加えて「{extra['method']}」の方法でも計算した({extra.get('version') or '版の記録なし'})")
-        out.append(f"Spectral unmixing was recomputed in Irisflow by ordinary least squares from {len(u['detectors'])} detectors and {len(u['fluors'])} reference spectra{tail}." if en
-                   else f"スペクトルのアンミックスを Irisflow で計算し直した(通常の最小二乗法、検出器 {len(u['detectors'])} 個、参照スペクトル {len(u['fluors'])} 個){tail}。")
+        out.append(f"Spectral unmixing was recomputed in IrisFlow by ordinary least squares from {len(u['detectors'])} detectors and {len(u['fluors'])} reference spectra{tail}." if en
+                   else f"スペクトルのアンミックスを IrisFlow で計算し直した(通常の最小二乗法、検出器 {len(u['detectors'])} 個、参照スペクトル {len(u['fluors'])} 個){tail}。")
     return out
 
 
@@ -216,8 +216,8 @@ def build(engine: Engine, group: str | None = None, sample_id: str | None = None
     sections: list[tuple[str, str]] = []
     libs = ", ".join(_versions())
     sections.append(("Software" if en else "ソフトウェア",
-                     (f"Flow cytometry data ({len(samples)} FCS file{'s' if len(samples) != 1 else ''}) were analysed with Irisflow {__version__} ({libs})."
-                      if en else f"フローサイトメトリーのデータ(FCS ファイル {len(samples)} 個)は Irisflow {__version__} で解析した({libs})。")))
+                     (f"Flow cytometry data ({len(samples)} FCS file{'s' if len(samples) != 1 else ''}) were analysed with IrisFlow {__version__} ({libs})."
+                      if en else f"フローサイトメトリーのデータ(FCS ファイル {len(samples)} 個)は IrisFlow {__version__} で解析した({libs})。")))
     cyts = sorted({(s.keywords.get("$CYT") or "").strip() for s in samples} - {""})
     if cyts:
         sections.append(("Acquisition" if en else "取得", ("Instrument recorded in the files ($CYT): " if en else "ファイルに記録された機種($CYT): ") + ", ".join(cyts) + ("." if en else "。")))

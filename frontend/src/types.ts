@@ -20,7 +20,7 @@ export interface Gate {
 export interface StatNode { stat: string; channel: string; of?: string | null; amount?: number | null }  // of: "Freq. of" - lineage id of the ancestor population
 /** Acquisition quality check (the circle badge): PeacoQC with its defaults; percentages of all events. */
 export interface Quality { method: string; version: string | null; removed_pct: number; it_pct: number | null; mad_pct: number | null; consecutive_pct: number | null; channels: number }
-/** Badge colour by the share of events the check would remove. The cut-offs (5 / 15 / 30 %) are Irisflow's own
+/** Badge colour by the share of events the check would remove. The cut-offs (5 / 15 / 30 %) are IrisFlow's own
  * rule of thumb, not PeacoQC's and not FlowJo's. */
 export const qualityLevel = (q: Quality | null): { color: string; label: string } | null =>
   !q ? null : q.removed_pct < 5 ? { color: "#0072B2", label: lbl("良好") } : q.removed_pct < 15 ? { color: "#009E73", label: lbl("おおむね良好") }

@@ -699,7 +699,7 @@ UPLOAD_MAX = int(os.environ.get("CYTOWB_UPLOAD_MAX_GB", "8")) * 2**30
 def create_app(engine: Engine | None = None, sess: session_mod.Session | None = None) -> FastAPI:
     """`sess`: the browser session this instance belongs to in multi-user server mode (see session.py)."""
     engine = engine or Engine()
-    app = FastAPI(title="Irisflow")
+    app = FastAPI(title="IrisFlow")
     app.state.engine = engine
     # plot data is binary and mostly sparse (a 256 x 256 grid is 262 kB, a few kB compressed): matters over a slow link
     from starlette.middleware.gzip import GZipMiddleware

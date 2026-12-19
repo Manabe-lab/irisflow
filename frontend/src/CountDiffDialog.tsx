@@ -24,10 +24,10 @@ export function CountDiffDialog({ counts, source, onClose }: Props) {
   const signed = (n: number) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString();
   const pct = (r: number | null) => (r == null ? "—" : (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(Math.abs(r) < 0.001 ? 5 : Math.abs(r) < 0.1 ? 3 : 2) + "%");
   const cols: [Key, string, boolean][] = [["sample", pick("検体", "Sample"), false], ["gate", pick("ゲート", "Gate"), false], ["flowjo", app, true],
-    ["here", "Irisflow", true], ["diff", pick("件数差", "Difference"), true], ["rel", pick("相対差", "Relative"), true]];
+    ["here", "IrisFlow", true], ["diff", pick("件数差", "Difference"), true], ["rel", pick("相対差", "Relative"), true]];
   const csv = () => {
     const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    const text = [["sample", "gate", app, "Irisflow", "difference", "relative_percent"].join(","),
+    const text = [["sample", "gate", app, "IrisFlow", "difference", "relative_percent"].join(","),
       ...rows.map((r) => [q(r.sample), q(r.gate), r.flowjo, r.here, r.diff, r.rel == null ? "" : r.rel.toFixed(4)].join(","))].join("\n");
     const url = URL.createObjectURL(new Blob(["﻿" + text + "\n"], { type: "text/csv" }));
     const a = document.createElement("a"); a.href = url; a.download = "count_differences.csv"; a.click();
@@ -37,8 +37,8 @@ export function CountDiffDialog({ counts, source, onClose }: Props) {
     <div className="modal-back" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal wide count-diff" role="dialog" aria-label={pick("件数に差のあるゲート", "Gates whose counts differ")}>
         <div className="modal-head">{pick(`件数に差のあるゲート(${rows.length} 個)`, `Gates whose counts differ (${rows.length})`)}</div>
-        <div className="modal-note">{pick(`${app} がファイルに保存していた件数と、取り込んだゲートの Irisflow での件数を照合しました。${counts.checked} 個中 ${counts.equal} 個が一致、${rows.length} 個に差があります。件数差 = Irisflow − ${app}、相対差 = 件数差 ÷ ${app} の件数。親のゲートに差があると、その下のゲートにも差が出ます。見出しを押すと並べ替えられます。`,
-          `The counts ${app} stored in the file were compared with the counts of the imported gates in Irisflow. ${counts.equal} of ${counts.checked} match and ${rows.length} differ. Difference = Irisflow − ${app}; relative = difference ÷ the ${app} count. A difference in a parent gate carries over to the gates under it. Click a heading to sort.`)}</div>
+        <div className="modal-note">{pick(`${app} がファイルに保存していた件数と、取り込んだゲートの IrisFlow での件数を照合しました。${counts.checked} 個中 ${counts.equal} 個が一致、${rows.length} 個に差があります。件数差 = IrisFlow − ${app}、相対差 = 件数差 ÷ ${app} の件数。親のゲートに差があると、その下のゲートにも差が出ます。見出しを押すと並べ替えられます。`,
+          `The counts ${app} stored in the file were compared with the counts of the imported gates in IrisFlow. ${counts.equal} of ${counts.checked} match and ${rows.length} differ. Difference = IrisFlow − ${app}; relative = difference ÷ the ${app} count. A difference in a parent gate carries over to the gates under it. Click a heading to sort.`)}</div>
         <div className="table-wrap">
           <table className="grid-table count-diff-table">
             <thead><tr>{cols.map(([k, label, num]) => (

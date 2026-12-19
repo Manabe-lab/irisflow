@@ -10,8 +10,8 @@ const EN: Record<string, string> = {
   "連結する({0} 個)": "Concatenate ({0})",
   "書き出す({0} 個)": "Export ({0})",
   // FilePicker
-  "Irisflow ワークスペース (.cwb)": "Irisflow workspace (.cwb)",
-  "Irisflow テンプレート (.cwt)": "Irisflow template (.cwt)",
+  "IrisFlow ワークスペース (.cwb)": "IrisFlow workspace (.cwb)",
+  "IrisFlow テンプレート (.cwt)": "IrisFlow template (.cwt)",
   "FlowJo ワークスペース (.wsp)": "FlowJo workspace (.wsp)",
   "FlowJo テンプレート (.wspt)": "FlowJo template (.wspt)",
   "ファイルを開く": "Open file",

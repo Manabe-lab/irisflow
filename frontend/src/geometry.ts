@@ -473,7 +473,7 @@ export function setContourStep(n: number) {
   window.dispatchEvent(new CustomEvent(STEP_EVENT));
 }
 /** How strongly the count grid is smoothed before the contours are traced: the radius of d3-array's blur2, in bins.
- *  2 is what Irisflow always used; a larger radius joins sparse events into lines, and rounds off small populations.
+ *  2 is what IrisFlow always used; a larger radius joins sparse events into lines, and rounds off small populations.
  *  FlowJo does not publish its smoothing, so none of these is "the FlowJo value". Display only, kept in the browser. */
 export const CONTOUR_BLURS: [number, string][] = [[2, lbl("標準")], [4, lbl("強い")], [7, lbl("とても強い")]];
 const BLUR_KEY = "irisflow.contourblur";

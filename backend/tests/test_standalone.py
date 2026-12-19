@@ -55,7 +55,7 @@ def test_launcher_tells_a_running_copy_from_a_free_or_foreign_port():
         s.bind(("127.0.0.1", 0))
         free = s.getsockname()[1]
     assert launcher._running(free) is False
-    with socket.socket() as s:  # something that is not Irisflow listens
+    with socket.socket() as s:  # something that is not IrisFlow listens
         s.bind(("127.0.0.1", 0))
         s.listen(1)
         s.settimeout(0.1)

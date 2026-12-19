@@ -33,7 +33,7 @@ export function Login({ minPassword }: { minPassword: number }) {
   return (
     <div className="login-page">
       <form className="login-box" onSubmit={(e) => void submit(e)}>
-        <div className="login-brand"><img src="./logo.png" alt="" width={36} height={36} /><strong>Irisflow</strong></div>
+        <div className="login-brand"><img src="./logo.png" alt="" width={36} height={36} /><strong>IrisFlow</strong></div>
         <div className="login-tabs" role="tablist">
           <button type="button" role="tab" aria-selected={mode === "login"} className={mode === "login" ? "active" : ""} onClick={() => { setMode("login"); setError(null); }}>{lbl("ログイン")}</button>
           <button type="button" role="tab" aria-selected={mode === "register"} className={mode === "register" ? "active" : ""} onClick={() => { setMode("register"); setError(null); }}>{lbl("新しく登録")}</button>

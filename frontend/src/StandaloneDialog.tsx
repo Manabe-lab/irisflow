@@ -35,11 +35,11 @@ export function StandaloneDialog({ version, onClose }: { version?: string; onClo
             {section("windows", "Windows(64 bit)", [
               pick("インストーラは管理者権限なしで入ります。署名していないため、初回は SmartScreen の警告が出ます(「詳細情報」→「実行」)。", "The installer needs no administrator rights. It is not signed, so SmartScreen warns the first time (More info → Run anyway)."),
               pick("ポータブル版は zip を展開して Irisflow.bat を実行します(展開前に zip のプロパティで「許可する」にチェック)。", "Portable: unzip and run Irisflow.bat (tick Unblock in the zip's Properties first)."),
-              pick("黒いウィンドウが開き、少ししてブラウザに Irisflow が出ます。黒いウィンドウを閉じると終了します(先に保存してください)。", "A console window opens and, after a moment, Irisflow appears in the browser. Closing the console window quits (save first).")])}
+              pick("黒いウィンドウが開き、少ししてブラウザに IrisFlow が出ます。黒いウィンドウを閉じると終了します(先に保存してください)。", "A console window opens and, after a moment, IrisFlow appears in the browser. Closing the console window quits (save first).")])}
             {section("macos", pick("macOS(Apple シリコン、macOS 13 以降)", "macOS (Apple silicon, macOS 13 or later)"), [
               pick("zip を展開して Irisflow.app を「アプリケーション」へ移します。", "Unzip and move Irisflow.app to Applications."),
               pick("署名していないため、初回だけターミナルで xattr -dr com.apple.quarantine /Applications/Irisflow.app を実行してください。", "It is not signed: once, run xattr -dr com.apple.quarantine /Applications/Irisflow.app in Terminal."),
-              pick("ブラウザの Irisflow のタブを閉じて 10 分たつと自動で終了します(先に保存してください)。", "It stops by itself 10 minutes after the Irisflow tab is closed (save first).")])}
+              pick("ブラウザの IrisFlow のタブを閉じて 10 分たつと自動で終了します(先に保存してください)。", "It stops by itself 10 minutes after the IrisFlow tab is closed (save first).")])}
             {section("other", pick("そのほか", "Other"), [])}
             <p className="muted">{pick("R を使う機能(cyCombine / CytoNorm などのバッチ補正、PeacoQC、flowAI、AutoSpill など)は、スタンドアローン版には入っていません。それらはこのサーバー版で使えます。行き来には「まとめて保存(ZIP)」を使います。",
               "The features that use R (batch corrections such as cyCombine / CytoNorm, PeacoQC, flowAI, AutoSpill and others) are not part of the standalone version; they are available on this server. Use \"Save everything (ZIP)\" to move work between the two.")}</p>

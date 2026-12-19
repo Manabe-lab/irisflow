@@ -336,7 +336,7 @@ def document(engine: Engine, sample_id: str) -> tuple[bytes, dict]:
         etree.SubElement(info, "count").text = str(engine.count(sample, ours))
         el.insert(0, info)
     head = etree.Element(info_tag)
-    etree.SubElement(head, "software").text = f"Irisflow {__version__}"
+    etree.SubElement(head, "software").text = f"IrisFlow {__version__}"
     etree.SubElement(head, "sample").text = sample.name
     etree.SubElement(head, "events").text = str(sample.data.n_events)
     root.insert(0, head)

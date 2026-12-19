@@ -6,7 +6,7 @@
 # The app bundles a relocatable CPython (python-build-standalone, the builds uv uses), the macOS wheels
 # of every dependency pinned to the locally tested versions, and the app with its built screen. Its
 # executable is a small script that starts the server in the background (it stops by itself 10 minutes
-# after the last Irisflow page is closed) and opens the browser. The result is a zip in dist/.
+# after the last IrisFlow page is closed) and opens the browser. The result is a zip in dist/.
 # Not signed or notarized: see tools/macos/README_macos.txt for the first start. R is not included.
 set -eu
 
@@ -18,7 +18,7 @@ VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' "$ROOT/backend/cytowb/__init__
 PIP="$ROOT/.venv/bin/python -m pip"
 [ -f "$ROOT/backend/cytowb/static/index.html" ] || { echo "build the screen first: cd frontend && npm run build" >&2; exit 1; }
 
-echo "Irisflow $VERSION (macOS arm64) -> $BUILD"
+echo "IrisFlow $VERSION (macOS arm64) -> $BUILD"
 mkdir -p "$BUILD/downloads/wheels" "$BUILD/pure" "$ROOT/dist"
 APP="$BUILD/Irisflow.app"
 rm -rf -- "$APP"

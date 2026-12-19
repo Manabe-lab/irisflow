@@ -31,7 +31,7 @@ APP_PORT = 8791  # the standalone version (--app)
 
 
 def _running(port: int) -> bool | None:
-    """True if Irisflow answers on the port, False if the port is free, None if another program uses it."""
+    """True if IrisFlow answers on the port, False if the port is free, None if another program uses it."""
     import json
     import urllib.request
 
@@ -77,7 +77,7 @@ def main() -> None:
         state = _running(args.port)
         if state:
             url = f"http://127.0.0.1:{args.port}/"
-            print(f"Irisflow はすでに起動しています / Irisflow is already running: {url}", flush=True)
+            print(f"IrisFlow はすでに起動しています / IrisFlow is already running: {url}", flush=True)
             webbrowser.open(url)
             return
         if state is None:
@@ -98,7 +98,7 @@ def main() -> None:
     url = f"http://127.0.0.1:{port}/"
 
     if args.serve:
-        print(f"Irisflow serving on http://{args.host}:{port}/", flush=True)
+        print(f"IrisFlow serving on http://{args.host}:{port}/", flush=True)
         server.run()
         return
 
@@ -112,15 +112,15 @@ def main() -> None:
         try:
             import webview  # pywebview, optional
 
-            window = webview.create_window("Irisflow", url, width=1440, height=900)
+            window = webview.create_window("IrisFlow", url, width=1440, height=900)
         except ImportError:
             window = None
     if window is not None:
         webview.start()
     else:
-        print(f"Irisflow: {url}", flush=True)
-        print("このウィンドウを閉じると Irisflow は終了します(Ctrl+C でも終了)。保存していない解析は失われます。", flush=True)
-        print("Closing this window (or Ctrl+C) stops Irisflow. Work that was not saved is lost.", flush=True)
+        print(f"IrisFlow: {url}", flush=True)
+        print("このウィンドウを閉じると IrisFlow は終了します(Ctrl+C でも終了)。保存していない解析は失われます。", flush=True)
+        print("Closing this window (or Ctrl+C) stops IrisFlow. Work that was not saved is lost.", flush=True)
         webbrowser.open(url)
         try:
             while thread.is_alive():

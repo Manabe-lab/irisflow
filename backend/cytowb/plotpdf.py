@@ -126,5 +126,5 @@ def render_pdf(scene: dict) -> bytes:
             else:
                 raise ValueError(tr(f"知らない部品です: {kind}", f"Unknown element: {kind}"))
         buf = io.BytesIO()
-        fig.savefig(buf, format="pdf", metadata={"Creator": "Irisflow", "Producer": None, "CreationDate": None})
+        fig.savefig(buf, format="pdf", metadata={"Creator": "IrisFlow", "Producer": None, "CreationDate": None})
     return buf.getvalue()

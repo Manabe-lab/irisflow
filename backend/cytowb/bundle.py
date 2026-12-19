@@ -56,7 +56,7 @@ def extract(src: Path, into: Path) -> tuple[Path, dict]:
     with zipfile.ZipFile(src) as z:
         members = z.namelist()
         if WORKSPACE not in members:
-            raise ValueError(tr("Irisflow のまとめて保存したファイル(ZIP)ではありません", "This is not a ZIP file made with Irisflow's Save everything"))
+            raise ValueError(tr("IrisFlow のまとめて保存したファイル(ZIP)ではありません", "This is not a ZIP file made with IrisFlow's Save everything"))
         into.mkdir(parents=True, exist_ok=False)
         (into / "files").mkdir()
         client = {}

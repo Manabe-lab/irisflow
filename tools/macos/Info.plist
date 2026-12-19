@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key>
-  <string>Irisflow</string>
+  <string>IrisFlow</string>
   <key>CFBundleDisplayName</key>
-  <string>Irisflow</string>
+  <string>IrisFlow</string>
   <key>CFBundleIdentifier</key>
   <string>app.irisflow.Irisflow</string>
   <key>CFBundleExecutable</key>

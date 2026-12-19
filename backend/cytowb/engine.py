@@ -1100,7 +1100,7 @@ class Engine:
 
     def share_new_gates(self, sample_id: str, known: set[str]) -> dict:
         """Synchronised groups keep every sample the same, so a gate drawn on one sample is created on the others
-        too (Irisflow's choice; FlowJo's documents do not say what it does here). `known`: the ids of the gates the
+        too (IrisFlow's choice; FlowJo's documents do not say what it does here). `known`: the ids of the gates the
         sample had before. A sample is skipped when it lacks the parent population, an operand or a channel."""
         sample = self.samples[sample_id]
         mine = self._synced_groups(sample)

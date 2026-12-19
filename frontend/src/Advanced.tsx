@@ -621,10 +621,10 @@ export function Advanced({ app, sample, start, onState, onNotice, onClose, onSho
             <>
               <Help>{pick(<>
                 結果は新しいパラメータとしてサンプルに加わり、軸に選んでゲートを描けます。入力は、補正後の値をいまの軸の変換(Biex など)に通したものです。
-                元の FCS は書き換えず、パラメータを足した写し(Irisflow の derived フォルダ)に切り替えます。イベントが多いときは先に「連結」で間引いてください。
+                元の FCS は書き換えず、パラメータを足した写し(IrisFlow の derived フォルダ)に切り替えます。イベントが多いときは先に「連結」で間引いてください。
               </>, <>
                 The results are added to the sample as new parameters, which can be chosen as axes and gated. The input is the compensated values passed through the current axis transforms (Biex etc.).
-                The original FCS file is not modified; the sample switches to a copy with the added parameters (in the derived folder of Irisflow). With many events, downsample first with "Concatenate".
+                The original FCS file is not modified; the sample switches to a copy with the added parameters (in the derived folder of IrisFlow). With many events, downsample first with "Concatenate".
               </>)}</Help>
               <div className="unmix-row">
                 {samplePick}

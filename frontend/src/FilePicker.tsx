@@ -12,9 +12,9 @@ interface Props {
 const LAST_DIR = "cytowb.lastDir";
 // what "save" can write; the extension decides the format on the way out
 export const FORMATS: [string, string, string][] = [
-  [".cwb", lbl("Irisflow ワークスペース (.cwb)"), pick("開いているサンプル、ゲート、軸の変換、補正、レイアウトなど、作業の状態をすべて保存します。",
+  [".cwb", lbl("IrisFlow ワークスペース (.cwb)"), pick("開いているサンプル、ゲート、軸の変換、補正、レイアウトなど、作業の状態をすべて保存します。",
     "Saves the whole state of the work: the open samples, gates, axis transforms, compensation, layouts and so on.")],
-  [".cwt", lbl("Irisflow テンプレート (.cwt)"), pick("表示中のサンプルのゲートと軸の変換だけを保存します。ほかのサンプルやデータに取り込んで使えます。",
+  [".cwt", lbl("IrisFlow テンプレート (.cwt)"), pick("表示中のサンプルのゲートと軸の変換だけを保存します。ほかのサンプルやデータに取り込んで使えます。",
     "Saves only the gates and axis transforms of the sample on display. They can be applied to other samples and data.")],
   [".wsp", lbl("FlowJo ワークスペース (.wsp)"), pick("FlowJo で開けるワークスペースとして書き出します。FCS ファイルは含みません。",
     "Exports a workspace that FlowJo can open. The FCS files are not included.")],

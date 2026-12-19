@@ -90,7 +90,7 @@ def load_template(engine: Engine, sample_id: str, path: str | os.PathLike) -> in
     """Merge a template's gates into a sample and adopt its axis transforms. Returns the number of gates."""
     doc = json.loads(Path(path).read_text())
     if doc.get("format") != "cytowb-template":
-        raise ValueError("not a Irisflow template file")
+        raise ValueError("not a IrisFlow template file")
     if doc.get("version", 0) > 1:
         raise ValueError("template was saved by a newer version")
     gates = [Gate.model_validate(g) for g in doc["gates"]]
@@ -234,7 +234,7 @@ def load(engine: Engine, path: str | os.PathLike) -> list[str]:
     path = Path(path)
     doc = json.loads(path.read_text())
     if doc.get("format") != "cytowb-workspace":
-        raise ValueError("not a Irisflow workspace file")
+        raise ValueError("not a IrisFlow workspace file")
     if doc.get("version", 0) > FORMAT_VERSION:
         raise ValueError("workspace was saved by a newer version")
     base = path.parent.resolve()

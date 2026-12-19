@@ -5,7 +5,7 @@ The XML of the gates, the compensation matrix, the keywords and the groups is wr
 whole group; here every sample has a tree of its own, so the writer is run once per sample and the <Sample>
 elements are put together under one <Workspace>.
 
-What a .wsp can hold of an Irisflow analysis:
+What a .wsp can hold of an IrisFlow analysis:
   rectangle, range     -> RectangleGate (an open side stays open)
   polygon              -> PolygonGate (vertices in raw values, as FlowJo stores them)
   ellipse              -> EllipsoidGate: two foci, four edge points and the distance (= major axis), in FlowJo's
@@ -30,7 +30,7 @@ Statistics added to a population (Add Statistic) are written as <Statistic> elem
 `id`, "Count"). The other names are the ones two independent readers of FlowJo workspaces expect (Benchling
 allotropy `parsers/flowjo/constants.py`, LabKey `FlowJoWorkspace.java`): Mean, Geometric Mean, SD, CV, Robust CV,
 Median Abs Dev, fj.stat.freqofparent / freqofgrandparent / freqoftotal, and fj.stat.freqof with the ancestor's
-name. The value Irisflow computed is written with it; FlowJo computes its own when it opens the file. Left out and
+name. The value IrisFlow computed is written with it; FlowJo computes its own when it opens the file. Left out and
 reported: Mode (the name FlowJo uses for it is not known here) and statistics on a parameter FlowJo does not
 have (values unmixed in the app).
 
@@ -513,7 +513,7 @@ def _sample_element(engine: Engine, sample: Sample, number: int, uri: str):
         import flowkit as fk
 
         m = fk.Matrix(np.asarray(sample.comp["matrix"], dtype=np.float64), list(sample.comp["detectors"]))
-        w._add_matrix_to_wsp(el, "Comp-", "Irisflow", m, ns_map)
+        w._add_matrix_to_wsp(el, "Comp-", "IrisFlow", m, ns_map)
         el.insert(1, el[-1])  # FlowJo keeps the matrix right after <DataSet>
     left = _add_transforms(engine, sample, el, ns_map)
     kw = el.find("Keywords")

@@ -74,11 +74,11 @@ export function SampleProperties({ sample, groups, onMember, onSample, onState, 
               {pick(<>
               {q.method} {q.version ?? ""} を既定設定で、蛍光の {q.channels} パラメータに実行した結果です(イベントは除外していません)。
               内訳: Isolation Tree {pct(q.it_pct)}、MAD {pct(q.mad_pct)}、連続区間 {pct(q.consecutive_pct)}。
-              色の境目(5% / 15% / 30%)は Irisflow の目安で、PeacoQC の基準ではありません。実際に除外するには「高度な解析」の PeacoQC を使います。
+              色の境目(5% / 15% / 30%)は IrisFlow の目安で、PeacoQC の基準ではありません。実際に除外するには「高度な解析」の PeacoQC を使います。
               </>, <>
               Result of {q.method} {q.version ?? ""} with its default settings on {q.channels} fluorescence parameters (no events have been removed).
               Breakdown: Isolation Tree {pct(q.it_pct)}, MAD {pct(q.mad_pct)}, consecutive bins {pct(q.consecutive_pct)}.
-              The colour boundaries (5% / 15% / 30%) are Irisflow's guide, not criteria of PeacoQC. To actually remove events, use PeacoQC under "Advanced analysis".
+              The colour boundaries (5% / 15% / 30%) are IrisFlow's guide, not criteria of PeacoQC. To actually remove events, use PeacoQC under "Advanced analysis".
               </>)}
               {error && <span className="modal-error"> {error}</span>}
             </div>
