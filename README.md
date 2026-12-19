@@ -48,6 +48,8 @@ diagnostic use.
 The algorithms are the published implementations (see [Acknowledgements](#acknowledgements)); IrisFlow does not
 reimplement them.
 
+A step-by-step manual is in [docs/manual](docs/manual/README.md) (日本語: [docs/manual/ja](docs/manual/ja/README.md)).
+
 ## Install and run
 
 Requirements: Python 3.12, Node.js 18 or later (only to build the interface), Linux, macOS or Windows.
