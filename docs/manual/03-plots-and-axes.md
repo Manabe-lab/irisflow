@@ -70,8 +70,8 @@ The **T** button beside each axis box sets the transform of that axis: **Linear*
 
 **Apply** shows the result and keeps the window open; **Apply and close** finishes.
 
-The transform is a matter of display. Statistics are computed on the compensated linear values, whatever the
-scaling of the axes.
+The transform of a parameter is the same for all samples of the workspace. It is a matter of display:
+statistics are computed on the compensated linear values, whatever the scaling of the axes.
 
 ## 3.5 Histograms
 
