@@ -1233,7 +1233,7 @@ def create_app(engine: Engine | None = None, sess: session_mod.Session | None = 
                 if body.kind == "curly":  # FlowJo: "both parameters must be fluorescent"
                     kinds = {c["name"]: c["kind"] for c in engine.describe_sample(sample)["channels"]}
                     if any(not kinds.get(base_channel(ch), "").startswith("fluoro") for ch in (body.x_channel, body.y_channel)):
-                        raise ValueError(tr("カーリー四分割は、両方の軸が蛍光のパラメータのときに使えます(FlowJo と同じ条件)", "A curly quad can be used only when both axes are fluorescence parameters (the same condition as in FlowJo)"))
+                        raise ValueError(tr("カーリー四分割は、両方の軸が蛍光のパラメータのときに使えます", "A curly quad can be used only when both axes are fluorescence parameters"))
                 labels = {c.name: (c.label or c.name) for c in sample.data.channels}
                 # recomputed (OLS) channels are not in the file's parameter list: use their own name
                 lx = labels.get(base_channel(body.x_channel), body.x_channel)

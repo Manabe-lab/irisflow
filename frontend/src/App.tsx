@@ -82,9 +82,9 @@ const TOOLS: [Tool, string, string][] = [
   ["pencil", "フリーハンド", "ドラッグでなぞった形のポリゴンを作る"],
   ["auto", "オート", "集団の中心付近をクリックすると、密度の等高線に沿ったポリゴンを作る"],
   ["ellipse", "楕円", "ドラッグで楕円を描く。描いた後にハンドルで回転と変形"],
-  ["quad", "四分割", "クリックした位置で 4 つの集団に分ける。腕はまっすぐで直交したまま(FlowJo の Quad)。動かせるのは交点だけ"],
-  ["spider", "スパイダー", "クリックした位置で 4 つの集団に分ける。選ぶと腕の端にハンドルが出て、腕を 1 本ずつ傾けられる(FlowJo の Spider Gate)"],
-  ["curly", "カーリー四分割", "クリックした位置で 4 つの集団に分ける。右と上への境界が曲線になる(FlowJo の Curly Quad)。両方の軸が蛍光のときに使える。動かせるのは交点だけ"],
+  ["quad", "四分割", "クリックした位置で 4 つの集団に分ける。腕はまっすぐで直交したまま。動かせるのは交点だけ"],
+  ["spider", "スパイダー", "クリックした位置で 4 つの集団に分ける。選ぶと腕の端にハンドルが出て、腕を 1 本ずつ傾けられる"],
+  ["curly", "カーリー四分割", "クリックした位置で 4 つの集団に分ける。右と上への境界が曲線になる。両方の軸が蛍光のときに使える。動かせるのは交点だけ"],
   ["range", "範囲", "ヒストグラム上を左右にドラッグして範囲を指定"],
   ["bisect", "二分割", "ヒストグラム上をクリックした位置で、陰性と陽性の 2 集団に分ける"],
 ];
@@ -116,7 +116,7 @@ const countsNote = (c?: { checked: number; equal: number; differ: { sample: stri
       : pick("FlowJo 11 は多角形・楕円・傾いた四分割を表示の升目に丸めて数えるため、差が出ます(Irisflow はイベントの正確な位置で判定します)", "FlowJo 11 rounds polygons, ellipses and tilted quadrants to the cells of the plot when it counts, so differences occur (Irisflow tests the exact position of an event)"));
 };
 const wsName = (source?: string) => (source === "diva" ? pick("FACSDiva の実験", "FACSDiva experiment") : pick("FlowJo のワークスペース", "FlowJo workspace"));
-const EXPORT_NOTE = pick("FCS は元ファイルと同じ値(補正前)で、補正行列を引き継ぎます。CSV は線形値(補正を掛けていればその値)で、FlowJo の channel values 書き出しと同じ形式です", "FCS keeps the values of the original file (uncompensated) and carries the compensation matrix over. CSV holds linear values (compensated values when compensation is applied), in the same format as FlowJo's channel values export");
+const EXPORT_NOTE = pick("FCS は元ファイルと同じ値(補正前)で、補正行列を引き継ぎます。CSV は線形値(補正を掛けていればその値)です", "FCS keeps the values of the original file (uncompensated) and carries the compensation matrix over. CSV holds linear values (compensated values when compensation is applied)");
 const winOf = (e: { currentTarget: EventTarget }) => (e.currentTarget as HTMLElement).ownerDocument?.defaultView ?? window;
 type MenuItem = { label: string; run?: () => void; href?: string; danger?: boolean; disabled?: boolean; title?: string; bar?: string; sub?: MenuItem[] };  // sub: a second level, opened by hover or click
 const GATE_COLORS = ["#0072B2", "#E69F00", "#009E73", "#56B4E9", "#D55E00", "#CC79A7", "#8A9199", "#5B4B8A", "#1F2328"]; // the palette new gates cycle through (engine.PALETTE) + black
@@ -657,7 +657,7 @@ export function App({ me }: { me?: Me }) {
   const statMenu = (s: Sample, g: Gate, index: number): MenuItem[] => {
     const v = g.stat_values[index];
     return [
-      { label: lblf("この統計量をグループ「{0}」へコピー", curGroup), title: pick("FlowJo の Copy analysis to group: この統計量だけを、グループのほかのサンプルの同じ集団に付けます。ゲートの形は変えません", "FlowJo's Copy analysis to group: adds only this statistic to the same population in the other samples of the group. The gate shapes are not changed"), run: () => {
+      { label: lblf("この統計量をグループ「{0}」へコピー", curGroup), title: pick("この統計量だけを、グループのほかのサンプルの同じ集団に付けます。ゲートの形は変えません", "Adds only this statistic to the same population in the other samples of the group. The gate shapes are not changed"), run: () => {
         json<AppState & { applied: string[]; skipped: string[] }>(`/api/samples/${s.id}/gates/${g.id}/stat-to-group?index=${index}&scope=group&group=${encodeURIComponent(curGroup)}`, { method: "POST" })
           .then((res) => {
             setApp({ samples: res.samples, transforms: res.transforms, synced: res.synced, groups: res.groups, unresolved: res.unresolved });
@@ -1261,7 +1261,7 @@ export function App({ me }: { me?: Me }) {
         } },
       ] : []),
       ...(gates.length >= 2 && gates.length <= 6 && gates.every((g) => g.sample_id === gates[0].sample_id) ? [
-        { label: lblf("組み合わせゲートを作る({0} 個の集団 → {1} 通り)", gates.length, 2 ** gates.length), title: pick("FlowJo の Combination Gates: 選んだ集団の 内 / 外 のすべての組み合わせを、ブールゲートとして作ります(同じ親の集団どうし)", "FlowJo's Combination Gates: makes every combination of inside / outside the selected populations as Boolean gates (populations with the same parent)"),
+        { label: lblf("組み合わせゲートを作る({0} 個の集団 → {1} 通り)", gates.length, 2 ** gates.length), title: pick("選んだ集団の 内 / 外 のすべての組み合わせを、ブールゲートとして作ります(同じ親の集団どうし)", "Makes every combination of inside / outside the selected populations as Boolean gates (populations with the same parent)"),
           run: () => { json<AppState & { made: number }>(`/api/samples/${gates[0].sample_id}/gates/combinations`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gates: gates.map((g) => g.gate_id) }) })
             .then((r) => { setApp({ samples: r.samples, transforms: r.transforms, synced: r.synced, groups: r.groups, unresolved: r.unresolved }); setMulti([]); setNotice(pick(`組み合わせゲートを ${r.made} 個作りました(NOT のゲートを含む)`, `Made ${r.made} combination gates (NOT gates included)`)); }).catch(fail); } },
       ] : []),
@@ -1370,7 +1370,7 @@ export function App({ me }: { me?: Me }) {
         if (on && cur.y !== HIST && cur.mode !== "pop") updPanel(cur.id, { mode: "pop" });
       } },
     ...(at ? [{ label: lbl("色を変更…"), title: pick("ゲートの線・ラベル・木の印の色。ほかのサンプルにある同じゲートも同じ色になります", "Colour of the gate's line, its label and its mark in the tree. The same gate in other samples takes the same colour"), run: () => { setSelId(g.id); setColorAt({ sid: s.id, gid: g.id, ...at }); } }] : []),
-    { label: lblf("このゲートだけをグループ「{0}」へコピー", curGroup), title: pick("FlowJo の Copy analysis to group: このゲートと、その下の集団だけを、グループのほかのサンプルへコピーします。ほかのゲートは変えません", "FlowJo's Copy analysis to group: copies only this gate and the populations under it to the other samples of the group. Other gates are not changed"), run: () => {
+    { label: lblf("このゲートだけをグループ「{0}」へコピー", curGroup), title: pick("このゲートと、その下の集団だけを、グループのほかのサンプルへコピーします。ほかのゲートは変えません", "Copies only this gate and the populations under it to the other samples of the group. Other gates are not changed"), run: () => {
       const others = (app?.samples ?? []).filter((o) => o.id !== s.id && (curGroup === ALL_SAMPLES || o.groups.includes(curGroup)));
       const have = others.filter((o) => o.gates.some((og) => og.lineage_id === g.lineage_id)).length;
       if (have > 0 && !window.confirm(pick(`グループ「${curGroup}」の ${have} サンプルに、同じゲート「${g.name}」があります。このサンプルの形で置き換えますか?(「取り消す」で戻せます)`, `${have} samples of group "${curGroup}" already have the same gate "${g.name}". Replace it with the shape from this sample? (Undo brings it back)`))) return;
@@ -1513,7 +1513,7 @@ export function App({ me }: { me?: Me }) {
           void onPicked(path, "cwb");
         } })) }] : []),
       ...(hasChorus ? [{ label: lbl("FACSChorus のゲートを取り込む"), title: pick("BD FACSChorus(FACSDiscover / FACSMelody)が FCS の中に記録したゲートを、開いているサンプルの gating tree に取り込みます。長方形はそのまま、多角形は Biex の軸に描かれたものだけ近似になります。自動の Saturated / Unsaturated ゲートは取り込みません", "Imports the gates that BD FACSChorus (FACSDiscover / FACSMelody) recorded in the FCS files into the gating tree of the open samples. Rectangles are taken as they are; polygons are approximated, but only those drawn on Biex axes. The automatic Saturated / Unsaturated gates are not imported"), run: () => void importChorus() }] : []),
-      ...(app?.unresolved?.length ? [{ label: lblf("見つからないデータを探す…({0})", app.unresolved.length), title: pick(`ワークスペースを開いたときに見つからなかったデータファイルを、指定したフォルダとその下から、ファイル名で探します(FlowJo の Search for FCS files)。ゲートなどの解析は残っています。\n${app.unresolved.slice(0, 8).join("\n")}`, `Searches the chosen folder and the folders below it, by file name, for the data files that were not found when the workspace was opened (FlowJo's Search for FCS files). The analysis (gates and so on) is kept.\n${app.unresolved.slice(0, 8).join("\n")}`), run: () => { relinking.current = true; setNotice(pick("データのあるフォルダを開いて、「このフォルダを開く」を押してください", "Open the folder that holds the data and press \"Open this folder\"")); setPicker("open"); } }] : []),
+      ...(app?.unresolved?.length ? [{ label: lblf("見つからないデータを探す…({0})", app.unresolved.length), title: pick(`ワークスペースを開いたときに見つからなかったデータファイルを、指定したフォルダとその下から、ファイル名で探します。ゲートなどの解析は残っています。\n${app.unresolved.slice(0, 8).join("\n")}`, `Searches the chosen folder and the folders below it, by file name, for the data files that were not found when the workspace was opened. The analysis (gates and so on) is kept.\n${app.unresolved.slice(0, 8).join("\n")}`), run: () => { relinking.current = true; setNotice(pick("データのあるフォルダを開いて、「このフォルダを開く」を押してください", "Open the folder that holds the data and press \"Open this folder\"")); setPicker("open"); } }] : []),
       { label: lbl("保存…"), disabled: none, title: pick("ワークスペースを保存します。保存の画面で形式を選べます(Irisflow のワークスペース / テンプレート、FlowJo の .wsp / .wspt / .acs)", "Saves the workspace. The format is chosen in the save window (Irisflow workspace / template, FlowJo .wsp / .wspt / .acs)"), run: () => setPicker("save") },
       { label: lbl("画像 / レポートで保存…"), disabled: none, title: pick("画面に並んでいるプロットを 1 枚にまとめて保存するか、サンプルごとのゲーティングツリー・全ゲートのプロット・統計量をレポートにまとめます(PDF / PowerPoint / PNG / JPEG)", "Saves the plots arranged on the screen as one picture, or puts each sample's gating tree, plots of all gates and statistics into a report (PDF / PowerPoint / PNG / JPEG)"), run: () => setShowReport(true) },
       { label: lbl("方法の文の下書き… (Methods)"), disabled: none, title: pick("論文の Methods 用の文の下書きを作ります。アプリとライブラリの版、蛍光補正、軸の変換、ゲーティングの木、統計量の定義、次元圧縮・クラスタリングの条件を、ワークスペースの記録からまとめます", "Drafts the text for the Methods of a paper: the versions of the app and the libraries, the compensation, the axis transforms, the gating tree, the definitions of the statistics, and the conditions of dimension reductions and clusterings, from what the workspace records"), run: () => setShowMethods(true) },
@@ -1558,7 +1558,7 @@ export function App({ me }: { me?: Me }) {
         label: group, disabled: !sample, title: pick("いま開いている集団で計算し、結果を新しいパラメータとして追加します(使うパラメータと設定を選ぶ画面が開きます)。集団の右クリックからも選べます", "Computes on the population shown and adds the result as new parameters (a window opens to choose the parameters and settings). Also in a population's right-click menu"),
         sub: REDUCE_METHODS.filter(([m]) => ms.includes(m)).map(([m, t]) => ({ label: `${t}…`, run: () => { if (sample) setReduce({ sid: sample.id, gateId: sample.gates.some((g) => g.id === cur.popId) ? cur.popId : null, method: m }); } })),
       })),
-      { label: lbl("派生パラメータ…(比・差など)"), disabled: !sample, title: pick("ほかのパラメータから計算した値(比、差など)を、新しいパラメータとして追加します(FlowJo の Derive Parameters)", "Adds a value computed from other parameters (a ratio, a difference, ...) as a new parameter (FlowJo: Derive Parameters)"), run: () => setShowDerived(true) },
+      { label: lbl("派生パラメータ…(比・差など)"), disabled: !sample, title: pick("ほかのパラメータから計算した値(比、差など)を、新しいパラメータとして追加します", "Adds a value computed from other parameters (a ratio, a difference, ...) as a new parameter"), run: () => setShowDerived(true) },
       { label: lbl("組み合わせゲートの図…"), disabled: !sample, title: pick("組み合わせゲート(同じ親の集団を 2〜6 個選んで右クリック)で作った集団の割合を、組み合わせごとの棒グラフと、陽性のマーカーの数の内訳で見ます", "Shows the shares of the populations made with Combination gates (select 2 to 6 populations with the same parent and right-click): bars per combination and the breakdown by number of positive markers"), run: () => setShowCombos(true) },
       { label: lbl("N × N のプロット…(パラメータの総当たり)"), disabled: !sample, title: pick("いま開いている集団について、選んだパラメータのすべての組を小さな密度プロットで並べます。升目をクリックすると、その 2 軸をメインのプロットで開きます", "Small density plots of every pair of the chosen parameters, for the population shown. Click a cell to open its two axes in the main plot"), run: () => setShowNByN(true) },
       { label: lbl("キネティクス…(時間に沿った推移)"), disabled: !sample || !sample.channels.some((c) => c.kind === "time"), title: sample && !sample.channels.some((c) => c.kind === "time") ? pick("このサンプルには Time のパラメータがありません", "This sample has no Time parameter") : pick("いま開いている集団で、パラメータの中央値を時間に沿って描きます(Ca flux など)。平滑化、基線、ピーク、曲線下面積", "Draws the median of a parameter along time for the population shown (calcium flux, ...): smoothing, baseline, peak, area under the curve"), run: () => setShowKinetics(true) },
@@ -1645,14 +1645,14 @@ export function App({ me }: { me?: Me }) {
               </optgroup>}
             </select>
             <button type="button" className="fold-all" disabled={!listed.length || qcRun}
-              title={pick("表示中のグループの全サンプルで、取得の品質を確認します(FlowJo の Check Sample Quality)。PeacoQC を既定の設定で蛍光の全パラメータにかけ、除外される割合で丸に色を付けます。イベントは除外しません。1 サンプルあたり数秒〜十数秒かかります", "Checks the acquisition quality of all samples of the group shown (FlowJo's Check Sample Quality). PeacoQC is run with its default settings on all fluorescence parameters, and the circle is coloured by the percentage of events it would remove. No events are removed. Takes from a few seconds to a few tens of seconds per sample")}
+              title={pick("表示中のグループの全サンプルで、取得の品質を確認します。PeacoQC を既定の設定で蛍光の全パラメータにかけ、除外される割合で丸に色を付けます。イベントは除外しません。1 サンプルあたり数秒〜十数秒かかります", "Checks the acquisition quality of all samples of the group shown. PeacoQC is run with its default settings on all fluorescence parameters, and the circle is coloured by the percentage of events it would remove. No events are removed. Takes from a few seconds to a few tens of seconds per sample")}
               onClick={() => void checkAllQuality()}>{qcRun ? lbl("品質を確認中…") : lbl("● 品質を確認")}</button>
           </div>
           {app && app.samples.length > 0 && (
             <div className="groups-pane">
               <div className="head"><span className="grow">{lbl("グループ")}</span>
                 <button type="button" className="fold-all" disabled={!sample?.gates.length} title={applyGroupTip} onClick={() => void applyGroup()}>{lbl("グループへ適用")}</button>
-                <button type="button" className="fold-all" title={pick("新しいグループを作ります(FlowJo の Create Group)。1 つのサンプルを複数のグループに入れられます", "Creates a new group (FlowJo's Create Group). A sample can be in several groups")} onClick={() => setGroupDialog({ old: null })}>{lbl("＋ グループ作成")}</button>
+                <button type="button" className="fold-all" title={pick("新しいグループを作ります。1 つのサンプルを複数のグループに入れられます", "Creates a new group. A sample can be in several groups")} onClick={() => setGroupDialog({ old: null })}>{lbl("＋ グループ作成")}</button>
               </div>
               {app.groups.map((g) => (
                 <div key={g.name} role="button" tabIndex={0} className={`row group-row${curGroup === g.name ? " selected" : ""}${dropGroup === g.name ? " drop" : ""}`}
@@ -1667,7 +1667,7 @@ export function App({ me }: { me?: Me }) {
                   <span className="grow strong">{g.name}</span>
                   {!!g.criteria?.length && <span className="live" title={pick(`ライブグループ: あとから追加したサンプルも、条件(${g.criteria.map((c) => `${c.field === "name" ? "サンプル名" : c.field} ${({ has: "を含む", hasnt: "を含まない", eq: "=", ne: "≠" })[c.op]} ${c.value}`).join(" かつ ")})に合えば自動で入ります`,
                     `Live group: samples added later also join automatically when they meet the criteria (${g.criteria.map((c) => `${c.field === "name" ? lbl("サンプル名") : c.field} ${({ has: lbl("を含む"), hasnt: lbl("を含まない"), eq: "=", ne: "≠" })[c.op]} ${c.value}`).join(" and ")})`)}>{lbl("ライブ")}</span>}
-                  <label className="sync" title={pick("入れると、グループのゲートを 1 サンプルで動かしたとき、このグループの全サンプルが同じに動きます。切(既定、FlowJo と同じ)では、動かしたサンプルだけが変わります", "When on, moving a group gate on one sample moves it the same way on all samples of this group. When off (the default, as in FlowJo), only the sample where it was moved changes")}
+                  <label className="sync" title={pick("入れると、グループのゲートを 1 サンプルで動かしたとき、このグループの全サンプルが同じに動きます。切\(既定\)では、動かしたサンプルだけが変わります", "When on, moving a group gate on one sample moves it the same way on all samples of this group. When off (the default), only the sample where it was moved changes")}
                     onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>
                     <input type="checkbox" aria-label={pick(`${g.name} を同期`, `Sync ${g.name}`)} checked={app.synced.includes(g.name)} onChange={(e) => void setSync(g.name, e.target.checked)} />
                     <span>{lbl("同期")}</span>
@@ -1691,7 +1691,7 @@ export function App({ me }: { me?: Me }) {
                 <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.4" /><line x1="7.6" y1="7.6" x2="11" y2="11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
               </button>}
             </span>
-          )}{kwCols.map((k) => <span key={k} className="kwcol" style={{ width: kwW(k) }} title={pick(`キーワード ${k}(「ツール」→「キーワードを表示・編集」で列を選べます。右端をドラッグすると幅が変わり、ダブルクリックで元の幅に戻ります)`, `Keyword ${k} (choose the columns in Tools → View / edit keywords. Drag the right edge to change the width, double-click it to reset)`)}><span className="kwcol-text">{k}</span><span className="kwcol-grip" onPointerDown={(e) => dragKwWidth(k, e)} onDoubleClick={() => setKwWidth(k, null)} /></span>)}<span className="pct" title={pick("親の集団に対する割合(%)。FlowJo の Statistic", "Percentage of the parent population (%). FlowJo's Statistic")}>Statistic</span><span className="count" title={pick("イベントの数", "Number of events")}>#Cells</span></div>
+          )}{kwCols.map((k) => <span key={k} className="kwcol" style={{ width: kwW(k) }} title={pick(`キーワード ${k}(「ツール」→「キーワードを表示・編集」で列を選べます。右端をドラッグすると幅が変わり、ダブルクリックで元の幅に戻ります)`, `Keyword ${k} (choose the columns in Tools → View / edit keywords. Drag the right edge to change the width, double-click it to reset)`)}><span className="kwcol-text">{k}</span><span className="kwcol-grip" onPointerDown={(e) => dragKwWidth(k, e)} onDoubleClick={() => setKwWidth(k, null)} /></span>)}<span className="pct" title={pick("親の集団に対する割合(%)", "Percentage of the parent population (%)")}>Statistic</span><span className="count" title={pick("イベントの数", "Number of events")}>#Cells</span></div>
           {app && sampleQuery && listed.length > 0 && !shownSamples.length && <div className="empty">{lbl("検索に合うサンプルがありません")}</div>}
           {app && shownSamples.map((s) => (
             <div key={s.id}>
@@ -1865,10 +1865,10 @@ export function App({ me }: { me?: Me }) {
                             </select></>
                           )}
                           {(drawn(p) === "contour" || drawn(p) === "zebra") && (
-                            <><select aria-label={lbl("等高線のレベル")} title={pick("等高線の間隔(FlowJo の Contour Level)。10% ではいちばん外の線がイベントの 90% を、2% では 98% を囲み、その外はドットになります。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Spacing of the contour lines (FlowJo's Contour Level). At 10% the outermost line encloses 90% of the events, at 2% it encloses 98%; events outside it are drawn as dots. A setting shared by all plots; it does not change gates or statistics")} value={cstep} onChange={(e) => setContourStep(Number(e.target.value))}>
+                            <><select aria-label={lbl("等高線のレベル")} title={pick("等高線の間隔。10% ではいちばん外の線がイベントの 90% を、2% では 98% を囲み、その外はドットになります。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Spacing of the contour lines. At 10% the outermost line encloses 90% of the events, at 2% it encloses 98%; events outside it are drawn as dots. A setting shared by all plots; it does not change gates or statistics")} value={cstep} onChange={(e) => setContourStep(Number(e.target.value))}>
                               {CONTOUR_STEPS.map((n) => <option key={n} value={n}>{n}%</option>)}
                             </select>
-                            <select aria-label={lbl("等高線の平滑化")} title={pick("等高線を引く前の平滑化の強さ。強くすると、まばらな場所でも線がつながり、ドットが減ります。小さな集団は丸くなります。FlowJo の平滑化の強さは公開されていないので、見比べて選んでください。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Strength of the smoothing applied before the contours are drawn. Stronger smoothing joins the lines in sparse areas too, so fewer dots remain; small populations become rounder. FlowJo's smoothing strength is not published, so compare and choose. A setting shared by all plots; it does not change gates or statistics")} value={cblur} onChange={(e) => setContourBlur(Number(e.target.value))}>
+                            <select aria-label={lbl("等高線の平滑化")} title={pick("等高線を引く前の平滑化の強さ。強くすると、まばらな場所でも線がつながり、ドットが減ります。小さな集団は丸くなります。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Strength of the smoothing applied before the contours are drawn. Stronger smoothing joins the lines in sparse areas too, so fewer dots remain; small populations become rounder. A setting shared by all plots; it does not change gates or statistics")} value={cblur} onChange={(e) => setContourBlur(Number(e.target.value))}>
                               {CONTOUR_BLURS.map(([r, name]) => <option key={r} value={r}>{lblf("平滑化: {0}", lbl(name))}</option>)}
                             </select></>
                           )}
@@ -2009,15 +2009,15 @@ export function App({ me }: { me?: Me }) {
                 });
               })()}
               {sel.kind === "quad" && sel.curly
-                ? <Help>{pick("カーリー四分割(FlowJo の Curly Quad)です。交点の左と下はまっすぐ、右と上への境界は曲線です。動かせるのは交点だけで、曲がり方は決まっています(表示上の軸の長さを 1 として、交点からの距離の 2 乗 × 0.255。FlowJo のワークスペースを読む cytolib と同じ定義)。曲線は表示上の座標で決まるので、軸の変換を変えると境界も変わります。FlowJo の結果と完全には一致しません。",
-                  "A curly quad (FlowJo's Curly Quad). Left of and below the crossing point the borders are straight; the borders to the right and upwards are curves. Only the crossing point can be moved; the curvature is fixed (with the displayed axis length taken as 1: the square of the distance from the crossing point × 0.255, the same definition as in cytolib, which reads FlowJo workspaces). The curves are defined in display coordinates, so changing the axis transform also changes the borders. The result does not match FlowJo's exactly.")}</Help>
+                ? <Help>{pick("カーリー四分割です。交点の左と下はまっすぐ、右と上への境界は曲線です。動かせるのは交点だけで、曲がり方は決まっています(表示上の軸の長さを 1 として、交点からの距離の 2 乗 × 0.255。cytolib と同じ定義)。曲線は表示上の座標で決まるので、軸の変換を変えると境界も変わります。FlowJo の結果と完全には一致しません。",
+                  "A curly quad. Left of and below the crossing point the borders are straight; the borders to the right and upwards are curves. Only the crossing point can be moved; the curvature is fixed (with the displayed axis length taken as 1: the square of the distance from the crossing point × 0.255, the same definition as in cytolib). The curves are defined in display coordinates, so changing the axis transform also changes the borders. The result does not match FlowJo's exactly.")}</Help>
                 : sel.kind === "quad" && (sel.vertices.length === 5
                 ? <>
-                  <Help>{pick("スパイダー(FlowJo の Spider Gate)です。腕の端の丸いハンドルをドラッグすると、腕を 1 本ずつ傾けられます。", "A spider (FlowJo's Spider Gate). Drag the round handles at the ends of the arms to tilt the arms one at a time.")}</Help>
+                  <Help>{pick("スパイダーです。腕の端の丸いハンドルをドラッグすると、腕を 1 本ずつ傾けられます。", "A spider. Drag the round handles at the ends of the arms to tilt the arms one at a time.")}</Help>
                   <button type="button" className="plain" title={pick("腕をまっすぐで直交した形に戻し、ふつうの四分割にします(腕は傾けられなくなります)", "Makes the arms straight and perpendicular again, turning it into an ordinary quad (the arms can no longer be tilted)")} onClick={() => void commitRaw(sel.id, [sel.vertices[0]])}>{lbl("四分割に戻す(腕を直交に)")}</button>
                 </>
                 : <>
-                  <Help>{pick("四分割(FlowJo の Quad)です。腕はまっすぐで直交したままで、動かせるのは交点だけです。腕を傾けたいときは、スパイダーに変えてください。", "A quad (FlowJo's Quad). The arms stay straight and perpendicular, and only the crossing point can be moved. To tilt the arms, change it to a spider.")}</Help>
+                  <Help>{pick("四分割です。腕はまっすぐで直交したままで、動かせるのは交点だけです。腕を傾けたいときは、スパイダーに変えてください。", "A quad. The arms stay straight and perpendicular, and only the crossing point can be moved. To tilt the arms, change it to a spider.")}</Help>
                   <button type="button" className="plain" title={pick("腕の端にハンドルを出し、腕を 1 本ずつ傾けられるようにします。集団は変わりません", "Shows handles at the ends of the arms so that each arm can be tilted. The populations do not change")} onClick={() => void toSpider(sel)}>{lbl("スパイダーに変える(腕を傾ける)")}</button>
                 </>)}
               <div className="stat"><span>{lbl("件数")}</span><span className="num">{fmt(sel.count)}</span></div>
@@ -2026,7 +2026,7 @@ export function App({ me }: { me?: Me }) {
               {groupSamples.length > 1 && (sel.linked === 0 || sel.detached) && (
                 <>
                   {sel.linked === 0 && !sel.detached && <div className="stat"><span>{lbl("グループのゲート")}</span><span>{lbl("まだこのサンプルだけ")}</span></div>}
-                  <button type="button" className="plain apply-group" title={pick("このサンプルのゲート全体を、左で選んでいるグループの全サンプルへコピーします(各サンプルで個別に変えた形も置き換えます)。FlowJo でゲートをグループへドラッグするのと同じです", "Copies all gates of this sample to all samples of the group selected on the left (shapes changed on individual samples are replaced too). The same as dragging a gate onto a group in FlowJo")}
+                  <button type="button" className="plain apply-group" title={pick("このサンプルのゲート全体を、左で選んでいるグループの全サンプルへコピーします(各サンプルで個別に変えた形も置き換えます)", "Copies all gates of this sample to all samples of the group selected on the left (shapes changed on individual samples are replaced too)")}
                     onClick={() => void applyTo(sample.id, `scope=group&group=${encodeURIComponent(curGroup)}`, pick("そのグループにほかのサンプルがありません", "There are no other samples in that group"))}>{pick(<>グループ「{curGroup}」の全サンプルへ適用({groupSamples.length - 1})</>, <>Apply to all samples of group &quot;{curGroup}&quot; ({groupSamples.length - 1})</>)}</button>
                 </>
               )}
@@ -2042,13 +2042,13 @@ export function App({ me }: { me?: Me }) {
                     <div className="note">{app?.synced.some((g) => inGroup(sample, g))
                       ? pick("このグループは同期中です。ここで動かすと、同期中のグループの全サンプルが同じに動きます(個別に変えてあったゲートも揃います)。新しく描いたゲートも、グループの全サンプルに作られます。",
                         "This group is synchronised. Moving the gate here moves it the same way on all samples of the synchronised group (gates that were changed individually are made the same too). Newly drawn gates are also made on all samples of the group.")
-                      : pick("ここで動かすと、このサンプルだけが変わります(FlowJo と同じ)。全体へ反映するには「グループへ適用」、常に揃えるにはグループの行の「同期」を入れます。",
-                        "Moving the gate here changes this sample only (as in FlowJo). To apply it to all samples, use \"Apply to group\"; to keep them the same at all times, turn on \"Sync\" in the group's row.")}</div>
+                      : pick("ここで動かすと、このサンプルだけが変わります。全体へ反映するには「グループへ適用」、常に揃えるにはグループの行の「同期」を入れます。",
+                        "Moving the gate here changes this sample only. To apply it to all samples, use \"Apply to group\"; to keep them the same at all times, turn on \"Sync\" in the group's row.")}</div>
                   )}
                 </>
               )}
               <div className="label sub">{lbl("統計量を木に追加")}
-                <button type="button" className="plain" style={{ marginLeft: 8 }} title={pick("件数や割合(Freq. of)も含め、統計量・集団・パラメータを選んで続けて追加する窓を開きます(FlowJo の Add Statistic)", "Opens a window to choose statistics, populations and parameters, counts and frequencies (Freq. of) included, and add them one after another (FlowJo's Add Statistic)")} onClick={() => setShowStat(true)}>{lbl("窓で追加…")}</button>
+                <button type="button" className="plain" style={{ marginLeft: 8 }} title={pick("件数や割合(Freq. of)も含め、統計量・集団・パラメータを選んで続けて追加する窓を開きます", "Opens a window to choose statistics, populations and parameters, counts and frequencies (Freq. of) included, and add them one after another")} onClick={() => setShowStat(true)}>{lbl("窓で追加…")}</button>
               </div>
               <div className="bool-row">
                 <select aria-label={lbl("追加する統計量")} value={nodeStat} onChange={(e) => setNodeStat(e.target.value)}>
@@ -2104,8 +2104,8 @@ export function App({ me }: { me?: Me }) {
                   <tr><td>rCV (%)</td>{stats.map((r) => <td key={r.channel}>{num(r.rcv)}</td>)}</tr>
                 </tbody>
               </table>
-              <Help>{pick("補正後の線形値、全イベントで計算。ロバスト CV は FlowJo の定義(パーセンタイルの幅 ÷ 中央値)、rSD と rCV は FACSDiva の定義(rSD = MAD × 1.4826、rCV = rSD ÷ 中央値 × 100)です。幾何平均は軸の変換空間での平均を線形値に戻した値、最頻値は表示中の軸を 256 分割したヒストグラムで最も高いビンの中心値です。",
-                "Compensated linear values, computed on all events. Robust CV follows FlowJo's definition (percentile width ÷ median); rSD and rCV follow FACSDiva's definitions (rSD = MAD × 1.4826, rCV = rSD ÷ median × 100). The geometric mean is the mean in the transformed space of the axis, converted back to a linear value; the mode is the centre of the highest bin of a 256-bin histogram of the displayed axis.")}</Help>
+              <Help>{pick("補正後の線形値、全イベントで計算。ロバスト CV はパーセンタイルの幅 ÷ 中央値、rSD と rCV は FACSDiva の定義(rSD = MAD × 1.4826、rCV = rSD ÷ 中央値 × 100)です。幾何平均は軸の変換空間での平均を線形値に戻した値、最頻値は表示中の軸を 256 分割したヒストグラムで最も高いビンの中心値です。",
+                "Compensated linear values, computed on all events. Robust CV is the percentile width ÷ median; rSD and rCV follow FACSDiva's definitions (rSD = MAD × 1.4826, rCV = rSD ÷ median × 100). The geometric mean is the mean in the transformed space of the axis, converted back to a linear value; the mode is the centre of the highest bin of a 256-bin histogram of the displayed axis.")}</Help>
                 </div>
               )}
               </div>
@@ -2258,7 +2258,7 @@ export function App({ me }: { me?: Me }) {
             {fresh && <>
               <button type="button" className="primary" title={pick("この名前でゲートを作ります(Enter)", "Makes the gate with this name (Enter)")} onClick={() => done(typed())}>OK</button>
               <button type="button" title={pick("今描いたゲートを消します(Esc)", "Deletes the gate just drawn (Esc)")} onClick={() => done(null)}>{lbl("キャンセル")}</button>
-              <button type="button" title={pick("この名前でゲートを作り、その集団をこのプロットに表示します(FlowJo の Display)", "Makes the gate with this name and shows its population in this plot (FlowJo's Display)")} onClick={() => done(typed(), true)}>{lbl("表示")}</button>
+              <button type="button" title={pick("この名前でゲートを作り、その集団をこのプロットに表示します", "Makes the gate with this name and shows its population in this plot")} onClick={() => done(typed(), true)}>{lbl("表示")}</button>
             </>}
           </div>, w.document.body);
       })()}

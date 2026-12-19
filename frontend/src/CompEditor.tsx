@@ -181,7 +181,7 @@ export function CompEditor({ sample, onApply, onImport, onApplied, onClose }: {
           {done && <span className="note">{done}</span>}
           <label className="check"><span>{lbl("適用先")}</span>
             <select aria-label={lbl("行列の適用先")} value={scope} onChange={(e) => setScope(e.target.value as CompScope)}>
-              <option value="all">{lbl("全サンプル(FlowJo と同じ)")}</option><option value="group">{lbl("同じグループ")}</option><option value="sample">{lbl("このサンプルだけ")}</option>
+              <option value="all">{lbl("全サンプル")}</option><option value="group">{lbl("同じグループ")}</option><option value="sample">{lbl("このサンプルだけ")}</option>
             </select>
           </label>
           <button type="button" onClick={onClose}>{lbl("閉じる")}</button>

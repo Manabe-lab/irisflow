@@ -222,11 +222,11 @@ export function CompWizard({ app, popName, onState, onNotice, onClose }: {
           <Help>{pick(<>
             コントロールごとに、主検出器(補正前の値)のヒストグラムへ陽性と陰性を分ける線を自動で引きます。線はドラッグで動かせます。
             漏れ込みは各検出器の「陽性の中央値 − 陰性の中央値」を主検出器の値で割って求めます。
-            線の初期位置は、未染色コントロールがあればその 99 パーセンタイル、無ければ大津の二値化です(FlowJo は決め方を公開していないため、このアプリの選択です)。
+            線の初期位置は、未染色コントロールがあればその 99 パーセンタイル、無ければ大津の二値化です(このアプリの選択です)。
           </>, <>
             For each control, a line separating positive from negative events is drawn automatically on the histogram of the primary detector (uncompensated values). The line can be dragged.
             Spillover into each detector is computed as its "median of the positives − median of the negatives" divided by the value for the primary detector.
-            The initial position of the line is the 99th percentile of the unstained control when there is one, otherwise Otsu's threshold (FlowJo does not publish how it places the line, so this is this app's choice).
+            The initial position of the line is the 99th percentile of the unstained control when there is one, otherwise Otsu's threshold (this app's choice).
           </>)}</Help>
           {error && <div className="modal-error">{error}</div>}
 
@@ -275,8 +275,8 @@ export function CompWizard({ app, popName, onState, onNotice, onClose }: {
             </label>
             <label className="check"><span>{lbl("陽性")}</span>
               <select aria-label={lbl("陽性の取り方")} value={positive} onChange={(e) => setPositive(e.target.value as "above" | "band")}
-                title={pick("帯: 下の線と上の線(破線)の間を陽性にします。FlowJo 11 のウィザードと同じ形です。線を動かしていないコントロールでは、線より上のイベントの中央値 ± 2 rSD(軸の目盛り上)を初期位置にします(FlowJo は決め方を公開していないため、このアプリの選択です)",
-                  "Band: events between the lower line and the upper (dashed) line are positive. This is the same form as in the FlowJo 11 wizard. For controls whose lines have not been moved, the initial positions are the median ± 2 rSD (on the axis scale) of the events above the line (FlowJo does not publish how it places them, so this is this app's choice)")}>
+                title={pick("帯: 下の線と上の線(破線)の間を陽性にします。線を動かしていないコントロールでは、線より上のイベントの中央値 ± 2 rSD(軸の目盛り上)を初期位置にします(このアプリの選択です)",
+                  "Band: events between the lower line and the upper (dashed) line are positive. For controls whose lines have not been moved, the initial positions are the median ± 2 rSD (on the axis scale) of the events above the line (this app's choice)")}>
                 <option value="above">{lbl("線より右すべて")}</option><option value="band">{lbl("帯(下の線と上の線の間)")}</option>
               </select>
             </label>
@@ -298,13 +298,13 @@ export function CompWizard({ app, popName, onState, onNotice, onClose }: {
                 <strong>{lbl("密度の閾値")}</strong>を下げるとゲートが広がり、上げると狭まります。手元の評価(FACSVerse の細胞、LSR II のビーズ)では、0.05〜0.33 の範囲で補正行列はほとんど変わらず、0.5 以上ではイベントが減って不安定になりました。
                 <strong>{lbl("何番目の極大")}</strong>は、密度の山を高い順に数えた番号です(1 = いちばん高い山)。目的の集団が 2 番目に密な山のときに変えます。
                 <strong>{lbl("スケール")}</strong>の対数は、散乱光を log10 にしてから同じ手順を行います(パッケージには無い使い方です)。
-                作ったゲートは普通の多角形ゲートなので、プロットで動かせます。FlowJo の Size ゲートと同じ集団になるとは限りません(FlowJo は決め方を公開していません)。
+                作ったゲートは普通の多角形ゲートなので、プロットで動かせます。
               </>, <>
                 AutoSpill picks the densest population from the density of the two scatter axes (2-D kernel density estimate) and makes the gate the convex hull of those events of that population whose density is higher than "minimum + threshold × (maximum − minimum)".
                 Lowering the <strong>{lbl("密度の閾値")}</strong> widens the gate; raising it narrows it. In our own tests (cells on a FACSVerse, beads on an LSR II), the compensation matrix hardly changed between 0.05 and 0.33, and from 0.5 upwards events were lost and it became unstable.
                 <strong>{lbl("何番目の極大")}</strong> is the rank of the density peak, counted from the highest (1 = the highest peak). Change it when the population you want is the second-densest peak.
                 The log option of <strong>{lbl("スケール")}</strong> takes log10 of the scatter values and then runs the same procedure (a use the package does not offer).
-                The gate made is an ordinary polygon gate, so it can be moved on the plot. It does not necessarily give the same population as FlowJo's Size gate (FlowJo does not publish how that gate is made).
+                The gate made is an ordinary polygon gate, so it can be moved on the plot.
               </>)}</Help>
               <div className="unmix-row">
                 {([["density.threshold", "密度の閾値"], ["gate.bound.density.max.target", "何番目の極大"], ["gate.bound.density.max.mad.factor", "領域の幅(MAD の倍数)"],
@@ -417,12 +417,12 @@ export function CompWizard({ app, popName, onState, onNotice, onClose }: {
               <div className="label">{lbl("4. 広がりの行列(SSM)")}</div>
               <Help>{pick(<>
                 補正しても残る「広がり」の大きさです(Nguyen ら 2013、Cytometry A)。行の色素が明るいとき、列の検出器で陰性集団がどれだけ広がるかを示し、値が大きい組み合わせほど、その検出器で暗い陽性が見分けにくくなります。
-                上の陽性・陰性の集団を、表示中の行列(中央値の方式、または AutoSpill)で補正した値で計算します。式は SS = √(σ陽性² − σ陰性²) ÷ √(陽性と陰性の中央値の差)、σ = 84 パーセンタイル − 中央値 で、FlowJo の SSM と同じ定義です(FlowJo 11 が保存していた値と一致することを確認)。
-                陽性が陰性より広くない組み合わせは 0 になります。セルにカーソルを置くと、割る前の値(FlowJo の Total Spreading Matrix)が出ます。
+                上の陽性・陰性の集団を、表示中の行列(中央値の方式、または AutoSpill)で補正した値で計算します。式は SS = √(σ陽性² − σ陰性²) ÷ √(陽性と陰性の中央値の差)、σ = 84 パーセンタイル − 中央値 です。
+                陽性が陰性より広くない組み合わせは 0 になります。セルにカーソルを置くと、割る前の値が出ます。
               </>, <>
                 The size of the spreading that remains after compensation (Nguyen et al. 2013, Cytometry A). It shows how much the negative population spreads in the column's detector when the row's dye is bright; the larger the value for a combination, the harder it is to tell dim positives apart in that detector.
-                It is computed from the positive and negative populations above, compensated with the matrix shown (median method, or AutoSpill). The formula is SS = √(σpos² − σneg²) ÷ √(difference between the positive and negative medians), with σ = 84th percentile − median; this is the same definition as FlowJo's SSM (checked to match the values saved by FlowJo 11).
-                Combinations in which the positives are not wider than the negatives are 0. Hover over a cell to see the value before the division (FlowJo's Total Spreading Matrix).
+                It is computed from the positive and negative populations above, compensated with the matrix shown (median method, or AutoSpill). The formula is SS = √(σpos² − σneg²) ÷ √(difference between the positive and negative medians), with σ = 84th percentile − median.
+                Combinations in which the positives are not wider than the negatives are 0. Hover over a cell to see the value before the division.
               </>)}</Help>
               <div className="unmix-row">
                 <button type="button" className="plain" disabled={busy || !res.complete || (!useAuto && res.singular)} onClick={() => void loadSpread()}>{pick(

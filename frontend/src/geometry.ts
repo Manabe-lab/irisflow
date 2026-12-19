@@ -22,7 +22,7 @@ export function popSignature(s: Sample, id: string | null, seen = new Set<string
  * as in the FlowJo-style ramp of wadeTools (blob_color). Viridis and magma are the matplotlib maps sampled at
  * 0, 0.2, ... 1. A map saved in the browser that no longer exists falls back to the default. */
 export const COLORMAPS: Record<string, { label: string; stops: number[][]; at?: number[] }> = {
-  flowjo: { label: lbl("レインボー(FlowJo 風、既定)"), stops: [[0, 0, 255], [0, 255, 255], [0, 255, 0], [255, 255, 0], [255, 0, 0]], at: [0, 1 / 2, 2 / 3, 5 / 6, 1] },
+  flowjo: { label: lbl("レインボー\(既定\)"), stops: [[0, 0, 255], [0, 255, 255], [0, 255, 0], [255, 255, 0], [255, 0, 0]], at: [0, 1 / 2, 2 / 3, 5 / 6, 1] },
   viridis: { label: lbl("Viridis(色覚の違いに強い)"), stops: [[68, 1, 84], [65, 68, 135], [42, 120, 142], [34, 168, 132], [122, 209, 81], [253, 231, 37]] },
   magma: { label: "Magma", stops: [[0, 0, 4], [59, 15, 112], [140, 41, 129], [222, 73, 104], [254, 159, 109], [252, 253, 191]] },
   // matplotlib's jet sampled at 0, 0.125, ... 1; its first three steps (dark blue to cyan) take half of the scale

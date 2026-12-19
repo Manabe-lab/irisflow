@@ -666,10 +666,10 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
           </select></>
         )}
         {!hist && (it.mode === "contour" || it.mode === "zebra") && (
-          <><select aria-label={lbl("等高線のレベル")} title={pick("等高線の間隔(FlowJo の Contour Level)。10% ではいちばん外の線がイベントの 90% を、2% では 98% を囲み、その外はドットになります。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Spacing of the contour lines (FlowJo: Contour Level). At 10% the outermost line encloses 90% of the events, at 2% it encloses 98%; events outside it are drawn as dots. This setting is shared by all plots and does not change gates or statistics")} value={cstep} onChange={(e) => setContourStep(Number(e.target.value))}>
+          <><select aria-label={lbl("等高線のレベル")} title={pick("等高線の間隔。10% ではいちばん外の線がイベントの 90% を、2% では 98% を囲み、その外はドットになります。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Spacing of the contour lines. At 10% the outermost line encloses 90% of the events, at 2% it encloses 98%; events outside it are drawn as dots. This setting is shared by all plots and does not change gates or statistics")} value={cstep} onChange={(e) => setContourStep(Number(e.target.value))}>
             {CONTOUR_STEPS.map((n) => <option key={n} value={n}>{n}%</option>)}
           </select>
-          <select aria-label={lbl("等高線の平滑化")} title={pick("等高線を引く前の平滑化の強さ。強くすると、まばらな場所でも線がつながり、ドットが減ります。小さな集団は丸くなります。FlowJo の平滑化の強さは公開されていないので、見比べて選んでください。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Strength of the smoothing applied before the contour lines are drawn. Stronger smoothing joins the lines even in sparse regions, leaving fewer dots; small populations become rounder. FlowJo's smoothing strength is not published, so compare and choose. This setting is shared by all plots and does not change gates or statistics")} value={cblur} onChange={(e) => setContourBlur(Number(e.target.value))}>
+          <select aria-label={lbl("等高線の平滑化")} title={pick("等高線を引く前の平滑化の強さ。強くすると、まばらな場所でも線がつながり、ドットが減ります。小さな集団は丸くなります。すべてのプロットに共通の設定で、ゲートや統計の数値は変わりません", "Strength of the smoothing applied before the contour lines are drawn. Stronger smoothing joins the lines even in sparse regions, leaving fewer dots; small populations become rounder. This setting is shared by all plots and does not change gates or statistics")} value={cblur} onChange={(e) => setContourBlur(Number(e.target.value))}>
             {CONTOUR_BLURS.map(([r, name]) => <option key={r} value={r}>{pick("平滑化", "Smoothing")}: {lbl(name)}</option>)}
           </select></>
         )}
@@ -678,7 +678,7 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
         )}
         {!hist && <PlotOptionsButton mode={it.mode} smooth={it.smooth} onSmooth={(v) => set({ smooth: v })} />}
         <label className="check" title={pick("グループの全サンプルを 1 枚に重ねて描きます(ヒストグラムは線、2 次元はドット)", "Draws all samples of the group overlaid in one plot (lines for histograms, dots for 2-D plots)")}><input type="checkbox" checked={it.overlay} onChange={(e) => set({ overlay: e.target.checked })} /><span>{lbl("重ね描き")}</span></label>
-        <button type="button" aria-label={pick(`${n}の書式`, `Properties of ${ne}`)} title={pick("格子、軸の文字、重ね描きの色・線・順番(FlowJo の Graph Definition)", "Grid, axis text, and the colours, lines and order of an overlay (FlowJo: Graph Definition)")} onClick={() => setProps(it.id)}>{lbl("書式…")}</button>
+        <button type="button" aria-label={pick(`${n}の書式`, `Properties of ${ne}`)} title={pick("格子、軸の文字、重ね描きの色・線・順番", "Grid, axis text, and the colours, lines and order of an overlay")} onClick={() => setProps(it.id)}>{lbl("書式…")}</button>
       </>
     );
   };
@@ -901,20 +901,20 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
         {mode === "tab"
           ? <>
               <button type="button" title={pick("レイアウトをブラウザの別のタブで開きます。そのタブを閉じると元に戻ります", "Opens the layout in another browser tab. Closing that tab brings it back")} onClick={() => onDetach(true)}>{lbl("別タブ")}</button>
-              <button type="button" title={pick("レイアウトを別のウィンドウに切り離します(FlowJo の Layout Editor のように、ワークスペースと並べて使えます)。そのウィンドウを閉じると元に戻ります", "Detaches the layout into a window of its own (to use side by side with the workspace, like FlowJo's Layout Editor). Closing that window brings it back")} onClick={() => onDetach(false)}>{lbl("別ウィンドウ")}</button>
+              <button type="button" title={pick("レイアウトを別のウィンドウに切り離します(ワークスペースと並べて使えます)。そのウィンドウを閉じると元に戻ります", "Detaches the layout into a window of its own (to use side by side with the workspace). Closing that window brings it back")} onClick={() => onDetach(false)}>{lbl("別ウィンドウ")}</button>
             </>
           : <button type="button" title={pick("レイアウトをメインの画面に戻します", "Brings the layout back into the main window")} onClick={onAttach}>{lbl("戻す")}</button>}
       </div>
       <div className="layout-bar" key={def?.id ?? "x"}>
         <input aria-label={lbl("レイアウトのタイトル")} placeholder={lbl("タイトル(任意)")} defaultValue={def?.title ?? ""}
           onBlur={(e) => { if (def && e.target.value !== def.title) upd({ title: e.target.value }); }} />
-        <label className="check" title={pick("レイアウトを当てはめるサンプルの範囲(FlowJo の Group)", "The samples the layout is applied to (FlowJo: Group)")}><span>{lbl("グループ")}</span>
+        <label className="check" title={pick("レイアウトを当てはめるサンプルの範囲", "The samples the layout is applied to")}><span>{lbl("グループ")}</span>
           <select aria-label={lbl("レイアウトのグループ")} value={grp} onChange={(e) => { setGrp(e.target.value); setIter(null); }}>
             <option value="">{lbl("表示中のサンプルのグループ")}</option>
             {app.groups.map((g) => <option key={g.name} value={g.name}>{g.name}({g.count})</option>)}
           </select>
         </label>
-        <span className="check" title={pick("1 ページが何を表すか(FlowJo の Iterate by)。「n サンプルごと」と「キーワードの値ごと」では、1 ページに複数のサンプルが入ります。「重ね描き」にしたプロットはその全サンプルを重ね、ほかのプロットは最初のサンプルを表示します", "What one page stands for (FlowJo: Iterate by). With \"Every n samples\" and \"By keyword value\" a page holds several samples: plots set to \"Overlay\" overlay all of them, the other plots show the first sample")}>
+        <span className="check" title={pick("1 ページが何を表すか。「n サンプルごと」と「キーワードの値ごと」では、1 ページに複数のサンプルが入ります。「重ね描き」にしたプロットはその全サンプルを重ね、ほかのプロットは最初のサンプルを表示します", "What one page stands for. With \"Every n samples\" and \"By keyword value\" a page holds several samples: plots set to \"Overlay\" overlay all of them, the other plots show the first sample")}>
           <span>{lbl("ページの単位")}</span>
           <select aria-label={lbl("ページの単位")} value={def?.iterby ?? "sample"} onChange={(e) => upd({ iterby: e.target.value as "sample" | "panel" | "keyword", ...(e.target.value === "keyword" && !def?.iterkey ? { iterkey: iterKeys[0] ?? "" } : {}) })}>
             <option value="sample">{lbl("サンプル (Sample)")}</option><option value="panel">{lbl("n サンプルごと (Panel)")}</option><option value="keyword">{lbl("キーワードの値ごと (Keyword)")}</option>
@@ -930,9 +930,9 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
         {def?.batch
           ? <><strong className="batch-tag" title={pick("バッチレポート: グループの全サンプルを、1 枚の紙面に並べています。配置を変えると、すべてのサンプルに同じように反映されます", "Batch report: all samples of the group are laid out on one sheet. Changes to the arrangement apply to every sample alike")}>{pick(`バッチレポート(${units.length} サンプル)`, `Batch report (${units.length} samples)`)}</strong>
             <button type="button" title={pick("このレイアウトを、1 サンプルずつ表示する普通のレイアウトに戻します", "Turns this layout back into an ordinary layout that shows one sample at a time")} onClick={() => upd({ batch: false })}>{lbl("1 サンプル表示にする")}</button></>
-          : <button type="button" title={pick("このレイアウトを複製して「名前-Batch」とし、グループの全サンプルを 1 枚に並べます(FlowJo の Create Batch Report)。並べ方は右の「列数 / 行数」「横へ / 縦へ」に従います。元のレイアウトはそのまま残ります", "Duplicates this layout as \"name-Batch\" and lays out all samples of the group on one sheet (FlowJo: Create Batch Report). The arrangement follows \"Columns / Rows\" and \"Across / Down\" at the right. The original layout is kept as it is")} disabled={!def?.items.length} onClick={() => void batchReport()}>{lbl("バッチレポートを作る")}</button>}
+          : <button type="button" title={pick("このレイアウトを複製して「名前-Batch」とし、グループの全サンプルを 1 枚に並べます。並べ方は右の「列数 / 行数」「横へ / 縦へ」に従います。元のレイアウトはそのまま残ります", "Duplicates this layout as \"name-Batch\" and lays out all samples of the group on one sheet. The arrangement follows \"Columns / Rows\" and \"Across / Down\" at the right. The original layout is kept as it is")} disabled={!def?.items.length} onClick={() => void batchReport()}>{lbl("バッチレポートを作る")}</button>}
         {def && (
-          <span className="check" title={pick("バッチレポートでのサンプルの並べ方(FlowJo のバッチの Columns / Rows と Across / Down)。画像と HTML にも反映されます", "How the samples are arranged in a batch report (FlowJo batch: Columns / Rows and Across / Down). Also applies to the images and HTML")}>
+          <span className="check" title={pick("バッチレポートでのサンプルの並べ方。画像と HTML にも反映されます", "How the samples are arranged in a batch report. Also applies to the images and HTML")}>
             <select aria-label={lbl("バッチの並べ方")} value={def.tileby ?? "cols"} onChange={(e) => upd({ tileby: e.target.value as "cols" | "rows" })}>
               <option value="cols">{lbl("列数 (Columns)")}</option><option value="rows">{lbl("行数 (Rows)")}</option>
             </select>
@@ -943,7 +943,7 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
           </span>
         )}
         {def && !def.batch && (
-          <span className="check" title={pick("レイアウトに表示するサンプルを切り替えます(FlowJo の Iterate by Sample の Value と ▲▼)", "Switches the sample shown in the layout (FlowJo: the Value and ▲▼ of Iterate by Sample)")}>
+          <span className="check" title={pick("レイアウトに表示するサンプルを切り替えます", "Switches the sample shown in the layout")}>
             <span>{several ? lbl("ページ") : lbl("サンプル")}</span>
             <button type="button" aria-label={lbl("前のサンプル")} disabled={heads.length < 2} onClick={() => stepSample(-1)}>▲</button>
             <select aria-label={lbl("レイアウトのサンプル")} value={head.id} onChange={(e) => setIter(e.target.value)}>
@@ -976,8 +976,8 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
             <input aria-label={lbl("選んだプロットの見出し")} placeholder={lbl("見出し(任意)")} defaultValue={selItem.caption} key={selItem.id}
               onBlur={(e) => { if (e.target.value !== selItem.caption) upd({ items: def.items.map((o) => (o.id === selItem.id ? { ...o, caption: e.target.value } : o)) }); }} />
             {itemEdit(selItem, "選んだプロット", "the selected plot")}
-            {selItem.lineage && <button type="button" title={pick("この集団に至るまでのゲートを、小さなプロットにして右に並べます(FlowJo の Ancestry)。プロットの右クリックからも出せます", "Shows the gates leading to this population as small plots to the right (FlowJo: Ancestry). Also available by right-clicking the plot")} onClick={() => addAncestry(selItem)}>{lbl("上流")}</button>}
-            {selItem.lineage && <button type="button" title={pick("上流の各プロットに、この集団を色付きで重ねます(FlowJo の Backgating)", "Overlays this population in colour on each ancestry plot (FlowJo: Backgating)")} onClick={() => addAncestry(selItem, true)}>{lbl("バックゲート")}</button>}
+            {selItem.lineage && <button type="button" title={pick("この集団に至るまでのゲートを、小さなプロットにして右に並べます。プロットの右クリックからも出せます", "Shows the gates leading to this population as small plots to the right. Also available by right-clicking the plot")} onClick={() => addAncestry(selItem)}>{lbl("上流")}</button>}
+            {selItem.lineage && <button type="button" title={pick("上流の各プロットに、この集団を色付きで重ねます", "Overlays this population in colour on each ancestry plot")} onClick={() => addAncestry(selItem, true)}>{lbl("バックゲート")}</button>}
           </>}
           {selNote?.kind === "text" && selNote.table && <>
             <label className="check"><span>{lbl("表")}</span>
@@ -1105,10 +1105,10 @@ export function Layout({ app, sample: shown, mode, onDetach, onAttach, onBack, o
       </div>
       </div>
       <div className="layout-foot">
-        <label className="check" title={pick("紙面の表示倍率(FlowJo の Zoom)。書き出す画像の大きさは変わりません", "Zoom of the page on screen (FlowJo: Zoom). The size of exported images does not change")}><span>{lbl("表示倍率")}</span>
+        <label className="check" title={pick("紙面の表示倍率。書き出す画像の大きさは変わりません", "Zoom of the page on screen. The size of exported images does not change")}><span>{lbl("表示倍率")}</span>
           <select aria-label={lbl("レイアウトの表示倍率")} value={zoom} onChange={(e) => setZoom(Number(e.target.value))}>{ZOOMS.map((z) => <option key={z} value={z}>{z}%</option>)}</select>
         </label>
-        <label className="check" title={pick("紙 1 枚に入る範囲を、破線で示します(FlowJo の Pagebreaks)。紙面の幅を紙の幅としたときの、ページの下端です。目安の線で、書き出す画像や PDF は、この線では分かれません。バッチレポートには出ません", "Dashed lines show what fits on one sheet of paper (FlowJo: Pagebreaks): the bottom of a page when the width of the layout is the width of the paper. They are a guide only; exported images and PDFs are not split at these lines. Not shown in batch reports")}><span>{lbl("ページ区切り")}</span>
+        <label className="check" title={pick("紙 1 枚に入る範囲を、破線で示します。紙面の幅を紙の幅としたときの、ページの下端です。目安の線で、書き出す画像や PDF は、この線では分かれません。バッチレポートには出ません", "Dashed lines show what fits on one sheet of paper: the bottom of a page when the width of the layout is the width of the paper. They are a guide only; exported images and PDFs are not split at these lines. Not shown in batch reports")}><span>{lbl("ページ区切り")}</span>
           <select aria-label={lbl("ページ区切り")} value={brk} onChange={(e) => setBrk(e.target.value)}>{BREAKS.map(([k, name]) => <option key={k} value={k}>{name}</option>)}</select>
         </label>
         <span className="muted">{def?.batch ? pick(`${rows.length} サンプルを並べています`, `${rows.length} samples laid out`) : pick(`表示中: ${unitOf(sample).title}`, `Showing: ${unitOf(sample).title}`)}</span>

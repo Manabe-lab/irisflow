@@ -41,7 +41,7 @@ export function PlotOptionsButton(p: { mode: string; smooth: boolean; onSmooth(v
             <span>{lbl("平滑化")}</span>
           </label>
           <div className="label">{lbl("すべてのプロットに共通")}</div>
-          <label className="check" title={pick("平滑化した疑似カラーと密度のプロットで白く残る、いちばんまばらな約 2% のイベントを黒い点で描きます(FlowJo の Show Outliers)。", "Draws the sparsest 2% or so of the events, which a smoothed pseudo-colour or density plot leaves white, as black dots (FlowJo's Show Outliers).")}>
+          <label className="check" title={pick("平滑化した疑似カラーと密度のプロットで白く残る、いちばんまばらな約 2% のイベントを黒い点で描きます。", "Draws the sparsest 2% or so of the events, which a smoothed pseudo-colour or density plot leaves white, as black dots.")}>
             <input type="checkbox" checked={look.outliers} onChange={(e) => setPlotLook({ outliers: e.target.checked })} />
             <span>{lbl("平滑化した図に外れ値を表示")}</span>
           </label>
@@ -55,8 +55,8 @@ export function PlotOptionsButton(p: { mode: string; smooth: boolean; onSmooth(v
               {DOT_SIZES.map((n) => <option key={n} value={n}>{n === 1 ? lbl("標準") : `${n}x`}</option>)}
             </select>
           </label>
-          <div className="note">{pick("平滑化は疑似カラーと密度のプロットで使えます。解像度は 2 軸のプロットの縦横のピクセル数です(FlowJo の Resolution)。点の大きさはドット、パラメータで色分け、平滑化なしの疑似カラーに効きます(FlowJo の Draw Large Dots)。共通の設定はこのブラウザに保存されます。どれも統計値やゲートには影響しません。",
-            "Smoothing is for pseudo-colour and density plots. Resolution is the number of pixels along each axis of a 2-D plot (FlowJo's Resolution). The dot size applies to dot plots, plots coloured by a parameter and pseudo-colour plots without smoothing (FlowJo's Draw Large Dots). The settings for every plot are kept in this browser. None of them changes statistics or gates.")}</div>
+          <div className="note">{pick("平滑化は疑似カラーと密度のプロットで使えます。解像度は 2 軸のプロットの縦横のピクセル数です。点の大きさはドット、パラメータで色分け、平滑化なしの疑似カラーに効きます。共通の設定はこのブラウザに保存されます。どれも統計値やゲートには影響しません。",
+            "Smoothing is for pseudo-colour and density plots. Resolution is the number of pixels along each axis of a 2-D plot. The dot size applies to dot plots, plots coloured by a parameter and pseudo-colour plots without smoothing. The settings for every plot are kept in this browser. None of them changes statistics or gates.")}</div>
         </div>,
         btn.current?.ownerDocument.body ?? document.body)}
     </>

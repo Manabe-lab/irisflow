@@ -98,8 +98,8 @@ export function FilePicker({ mode, onCancel, onPick }: Props) {
         <div className="modal-head">{mode === "open" ? lbl("FCS・CSV・フォルダ・ワークスペース・テンプレートを開く") : lbl("ワークスペースを保存")}</div>
         <div className="modal-note">
           {mode === "open"
-            ? pick("CSV は 1 行目が列名、以降が 1 行 = 1 イベントの数値の表(FlowJo の書き出しなど)を、線形値のサンプルとして読みます。テンプレート(.cwt)を選ぶと、表示中のサンプルにゲートと軸の変換を取り込みます。FlowJo のワークスペース(FlowJo 10 の .wsp、FlowJo 11 の .flowjo)を選ぶと、開いているサンプルにファイル名で対応づけて、ゲート・軸の変換・補正行列を取り込みます。「まとめて保存」で作った ZIP(.irisflow.zip)を選ぶと、中のデータを展開して続きから再開します。",
-              "A CSV file (first row = column names, then one row per event with numbers, such as a FlowJo export) is read as a sample of linear values. Choosing a template (.cwt) applies its gates and axis transforms to the sample on display. Choosing a FlowJo workspace (.wsp from FlowJo 10, .flowjo from FlowJo 11) matches it to the open samples by file name and imports the gates, axis transforms and compensation matrices. Choosing a ZIP made with \"Save everything\" (.irisflow.zip) unpacks the data in it and resumes where the work was left.")
+            ? pick("CSV は 1 行目が列名、以降が 1 行 = 1 イベントの数値の表を、線形値のサンプルとして読みます。テンプレート(.cwt)を選ぶと、表示中のサンプルにゲートと軸の変換を取り込みます。FlowJo のワークスペース(FlowJo 10 の .wsp、FlowJo 11 の .flowjo)を選ぶと、開いているサンプルにファイル名で対応づけて、ゲート・軸の変換・補正行列を取り込みます。「まとめて保存」で作った ZIP(.irisflow.zip)を選ぶと、中のデータを展開して続きから再開します。",
+              "A CSV file (first row = column names, then one row per event with numbers) is read as a sample of linear values. Choosing a template (.cwt) applies its gates and axis transforms to the sample on display. Choosing a FlowJo workspace (.wsp from FlowJo 10, .flowjo from FlowJo 11) matches it to the open samples by file name and imports the gates, axis transforms and compensation matrices. Choosing a ZIP made with \"Save everything\" (.irisflow.zip) unpacks the data in it and resumes where the work was left.")
             : pick(`保存する形式を下で選びます。${FORMATS.find((f) => f[0] === ext)?.[2] ?? ""}`, `Choose the format below. ${FORMATS.find((f) => f[0] === ext)?.[2] ?? ""}`)}
         </div>
         <form className="path-row" onSubmit={(e) => { e.preventDefault(); go(typed); }}>

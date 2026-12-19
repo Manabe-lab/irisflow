@@ -65,8 +65,8 @@ export function GroupDialog({ app, old, onState, onClose }: { app: AppState; old
         <div className="modal-head">{old ? `${lbl("グループを変更")} · ${old}` : lbl("グループ作成")}</div>
         <div className="modal-note">{fixed
           ? tr("All Samples には全サンプルが常に入っています。変えられるのは同期だけです。", "All Samples always holds every sample. Only synchronisation can be changed.")
-          : tr("1 つのサンプルを複数のグループに入れられます(FlowJo と同じ)。グループを削除しても、サンプルとゲートはワークスペースに残ります。",
-            "A sample can be in several groups (as in FlowJo). Deleting a group keeps its samples and gates in the workspace.")}</div>
+          : tr("1 つのサンプルを複数のグループに入れられます。グループを削除しても、サンプルとゲートはワークスペースに残ります。",
+            "A sample can be in several groups. Deleting a group keeps its samples and gates in the workspace.")}</div>
         {error && <div className="modal-error">{error}</div>}
         <div className="group-form">
           {!fixed && (
@@ -81,7 +81,7 @@ export function GroupDialog({ app, old, onState, onClose }: { app: AppState; old
               </div>
             </div>
           )}
-          <label className="check" title={tr("入れると、グループのゲートを 1 サンプルで動かしたとき、このグループの全サンプルが同じに動きます。切(既定、FlowJo と同じ)では、動かしたサンプルだけが変わります", "When on, moving a group gate in one sample moves it the same way in every sample of this group. When off (default, as in FlowJo), only the sample you moved it in changes")}>
+          <label className="check" title={tr("入れると、グループのゲートを 1 サンプルで動かしたとき、このグループの全サンプルが同じに動きます。切\(既定\)では、動かしたサンプルだけが変わります", "When on, moving a group gate in one sample moves it the same way in every sample of this group. When off (default), only the sample you moved it in changes")}>
             <input type="checkbox" checked={synced} onChange={(e) => setSynced(e.target.checked)} /><span>{tr("同期(ゲートを描く・動かす・消すと、グループの全サンプルで同じになる。サンプルごとの違いは持てません)", "Synchronised (drawing, moving or deleting a gate applies to every sample of the group; gates cannot differ between samples)")}</span>
           </label>
           {!fixed && (
@@ -124,7 +124,7 @@ export function GroupDialog({ app, old, onState, onClose }: { app: AppState; old
                 <button type="button" disabled={!want} title={tr("今チェックのあるサンプルのうち、条件に合うものだけを残します(かつ)", "Of the ticked samples, keeps only the matching ones (AND)")} onClick={() => pick("keep")}>{lbl("絞り込む")}</button>
                 <button type="button" disabled={!want} title={tr("条件に合うサンプルのチェックを外します", "Unticks the matching samples")} onClick={() => pick("drop")}>{lbl("外す")}</button>
               </div>
-              <label className="check" title={tr("FlowJo の Live group。条件はグループに保存されます。条件に合わなくなったサンプルが自動で外れることはありません", "FlowJo's Live group. The conditions are saved with the group. Samples that no longer meet them are not removed automatically")}>
+              <label className="check" title={tr("条件はグループに保存されます。条件に合わなくなったサンプルが自動で外れることはありません", "The conditions are saved with the group. Samples that no longer meet them are not removed automatically")}>
                 <input type="checkbox" aria-label={lbl("ライブグループ")} checked={live} onChange={(e) => setLive(e.target.checked)} />
                 <span>{tr("ライブ(あとからワークスペースに追加したサンプルも、上の条件すべてに合えば自動でこのグループに入れる)", "Live (samples added to the workspace later also join this group automatically when they meet all the conditions above)")}</span>
               </label>

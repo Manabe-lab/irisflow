@@ -20,7 +20,7 @@ const EN: Record<string, string> = {
   // StatsTable.tsx
   "(この集団はありません)": "(this population does not exist)",
   "自動(すべての集団 × 選んだ統計量)": "Automatic (all populations × chosen statistics)",
-  "列を選ぶ(FlowJo の Table Editor)": "Choose columns (FlowJo's Table Editor)",
+  "列を選ぶ": "Choose columns",
   "統計ノード": "Statistic node",
   "表の列(上から順に、表の左から並びます)": "Table columns (top to bottom here = left to right in the table)",
   "ヒートマップをすべて外す": "Remove heat map from all",

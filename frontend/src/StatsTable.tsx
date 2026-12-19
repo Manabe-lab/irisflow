@@ -207,7 +207,7 @@ export function StatsTable({ app, sample, onClose }: { app: AppState; sample?: S
             <div className="chips">
               <span className="label">{lbl("表の作り方")}</span>
               <label className="check"><input type="radio" name="tblmode" checked={!list} onChange={() => upd({ mode: "auto" })} /><span>{lbl("自動(すべての集団 × 選んだ統計量)")}</span></label>
-              <label className="check"><input type="radio" name="tblmode" checked={list} onChange={() => upd({ mode: "list" })} /><span>{lbl("列を選ぶ(FlowJo の Table Editor)")}</span></label>
+              <label className="check"><input type="radio" name="tblmode" checked={list} onChange={() => upd({ mode: "list" })} /><span>{lbl("列を選ぶ")}</span></label>
               <button type="button" className="plain calib-open" title={pick("ビーズから検量線を作り、蛍光強度を分子数(MESF、ABC)に換算します。換算した列は「列を選ぶ」の表で作れます", "Makes a calibration line from beads to convert intensities to molecules per cell (MESF, ABC). Converted columns are made in a table with \"Choose columns\"")} onClick={() => setCalibrating(true)}>{lbl("検量線(MESF / ABC)…")}</button>
             </div>
             {list && tree && (
@@ -351,7 +351,7 @@ export function StatsTable({ app, sample, onClose }: { app: AppState; sample?: S
                 </label>
               )}
               {keywords.length > 0 && (
-                <label className="check" title={pick("選んだキーワードの値ごとに、表を分けます(FlowJo の Iteration)。Excel では値ごとのシートになります", "Splits the table by the values of the chosen keyword (FlowJo: Iteration). In Excel each value gets its own sheet")}><span>{lbl("表を分ける")}</span>
+                <label className="check" title={pick("選んだキーワードの値ごとに、表を分けます。Excel では値ごとのシートになります", "Splits the table by the values of the chosen keyword. In Excel each value gets its own sheet")}><span>{lbl("表を分ける")}</span>
                   <select aria-label={lbl("表を分けるキーワード")} value={def.iterate} onChange={(e) => upd({ iterate: e.target.value })}>
                     <option value="">{lbl("分けない")}</option>
                     {!keywords.includes(def.iterate) && def.iterate && <option value={def.iterate}>{def.iterate}</option>}
@@ -363,7 +363,7 @@ export function StatsTable({ app, sample, onClose }: { app: AppState; sample?: S
               {!list && <label className="check" title={pick("列の平均から 1 SD を超えた値を薄く、2 SD を超えた値を濃く太字で色付けします(平均より上は橙、下は青。SD は標本標準偏差)。ヒートマップより優先します", "Values more than 1 SD from the column mean are shaded lightly, values more than 2 SD strongly and in bold (above the mean orange, below blue; SD is the sample standard deviation). Takes precedence over the heat map")}><input type="checkbox" checked={def.sdall} onChange={(e) => upd({ sdall: e.target.checked })} /><span>{lbl("SD で色分け(平均 ± 1 SD / ± 2 SD)")}</span></label>}
             </div>
             <div className="chips">
-              <span className="label" title={pick("表の下に、列ごとにサンプルをまとめた行を足します(FlowJo の Mean / SD の行)。空のセルは除いて計算します。SD は標本標準偏差(n − 1 で割る)、CV = 100 × SD ÷ 平均 です。表を分けているときは、分けた表ごとに計算します。保存するファイルにも入ります", "Adds rows under the table that summarise each column over the samples (FlowJo: the Mean / SD rows). Empty cells are left out. SD is the sample standard deviation (divided by n − 1); CV = 100 × SD ÷ mean. When the table is split, every part gets its own rows. The rows are also written to the saved files")}>{lbl("要約の行(表の下)")}</span>
+              <span className="label" title={pick("表の下に、列ごとにサンプルをまとめた行を足します。空のセルは除いて計算します。SD は標本標準偏差(n − 1 で割る)、CV = 100 × SD ÷ 平均 です。表を分けているときは、分けた表ごとに計算します。保存するファイルにも入ります", "Adds rows under the table that summarise each column over the samples. Empty cells are left out. SD is the sample standard deviation (divided by n − 1); CV = 100 × SD ÷ mean. When the table is split, every part gets its own rows. The rows are also written to the saved files")}>{lbl("要約の行(表の下)")}</span>
               {SUMMARY.map(([k, label]) => (
                 <label key={k} className="check"><input type="checkbox" aria-label={pick(`要約の行: ${label}`, `Summary row: ${label}`)} checked={(def.summary ?? []).includes(k)} onChange={() => upd({ summary: (def.summary ?? []).includes(k) ? (def.summary ?? []).filter((o) => o !== k) : [...(def.summary ?? []), k] })} /><span>{label}</span></label>
               ))}
@@ -409,7 +409,7 @@ export function StatsTable({ app, sample, onClose }: { app: AppState; sample?: S
             <div>
               <div className="label">{lbl("数式の列(列は見出しの c1, c2, … で指定。例: c6 / c4 * 100)")}</div>
               <div className="chips">
-                <label className="check" title={pick("対照のサンプルを選ぶと、数式の中でそのサンプルの値を k1, k2, … と書けます(番号は列の c1, c2, … と同じ)。例: c6 / k6 = 対照に対する比、c6 - k6 = 対照との差。FlowJo の Define as Control に当たります", "With a control sample chosen, a formula can refer to its values as k1, k2, … (numbered like the columns c1, c2, …). E.g. c6 / k6 = the ratio to the control, c6 - k6 = the difference from it. FlowJo: Define as Control")}><span>{lbl("対照のサンプル")}</span>
+                <label className="check" title={pick("対照のサンプルを選ぶと、数式の中でそのサンプルの値を k1, k2, … と書けます(番号は列の c1, c2, … と同じ)。例: c6 / k6 = 対照に対する比、c6 - k6 = 対照との差", "With a control sample chosen, a formula can refer to its values as k1, k2, … (numbered like the columns c1, c2, …). E.g. c6 / k6 = the ratio to the control, c6 - k6 = the difference from it")}><span>{lbl("対照のサンプル")}</span>
                   <select aria-label={lbl("対照のサンプル")} value={def.control ?? ""} onChange={(e) => upd({ control: e.target.value })}>
                     <option value="">{lbl("(なし)")}</option>
                     {def.control && !app.samples.some((o) => o.id === def.control) && <option value={def.control}>{lbl("(このサンプルはありません)")}</option>}

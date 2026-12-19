@@ -108,7 +108,7 @@ export function AxisDialog({ app, sample, popId, popName, channel, onApply, onCl
                 </label>
                 {linear
                   ? <Num label="最小 (Min)" value={draft.lo} step={1000} onChange={(v) => set({ lo: v })} />
-                  : <label className="param" title={pick("この種類の軸では、最小は直接は指定できません(FlowJo と同じ)。下の設定から決まります", "On this kind of axis the minimum cannot be set directly (as in FlowJo); it follows from the settings below")}><span>{lbl("最小 (Min・自動)")}</span><input type="text" readOnly disabled value={pv ? fmt(pv.shown[0]) : "–"} /></label>}
+                  : <label className="param" title={pick("この種類の軸では、最小は直接は指定できません。下の設定から決まります", "On this kind of axis the minimum cannot be set directly; it follows from the settings below")}><span>{lbl("最小 (Min・自動)")}</span><input type="text" readOnly disabled value={pv ? fmt(pv.shown[0]) : "–"} /></label>}
                 <Num label="最大 (Max)" value={draft.t} step={1000} onChange={(v) => { if (v > 0 || linear) set({ t: v }); }} />
               </div>
             </div>
@@ -126,7 +126,7 @@ export function AxisDialog({ app, sample, popId, popName, channel, onApply, onCl
                     <div className="axis-dialog-row">
                       <label className="slider"><span>{lbl("幅の基準 (Width Basis)。0 付近の圧縮の強さ")}</span>
                         <input type="range" min={0} max={3} step={0.05} value={Math.min(3, Math.max(0, widthSlider))} onChange={(e) => set({ width: -Math.round(10 ** e.target.valueAsNumber * 10) / 10 })} /></label>
-                      <Num label="" value={draft.width} step={10} onChange={(v) => { if (v < 0) set({ width: v }); }} title={pick("負の値(FlowJo の既定は −10)", "A negative value (FlowJo's default is −10)")} />
+                      <Num label="" value={draft.width} step={10} onChange={(v) => { if (v < 0) set({ width: v }); }} title={pick("負の値", "A negative value")} />
                     </div>
                     <div className="axis-dialog-row"><Num label="正側の桁数" value={draft.pos} step={0.25} onChange={(v) => { if (v > 0) set({ pos: v }); }} /></div>
                   </>

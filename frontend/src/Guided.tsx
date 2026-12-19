@@ -304,8 +304,8 @@ export function Guided({ app, sample, target, setTarget, step, setStep, methods,
             &quot;Examine distributions&quot; reports the skewness (|value| above 0.5 means skewed), whether there are negative values, multimodality after the transform (Hartigan&apos;s dip test on 5,000 randomly sampled events) and quality flags, and suggests a transform.
             Quality flags: Crowded near the top = more than 5% of events in the top 1% of the value range; Crowded at the maximum = more than 1% at the maximum value; Crowded at 0 = more than 5% at 0 (failed image segmentation or negative cells); Narrow range = (maximum − minimum) ÷ median below 0.1.
           </>)}</Help>
-          {scaleType === "scale" && <div className="wiz-msg warn">{pick(<>この CSV は FlowJo の scale values(表示用に変換済みの値)と判定しました。二重に変換しないよう、変換はすべて「なし」にしてあります。</>,
-            <>This CSV was judged to contain FlowJo scale values (values already transformed for display). To avoid transforming twice, all transforms are set to None.</>)}</div>}
+          {scaleType === "scale" && <div className="wiz-msg warn">{pick(<>この CSV は scale values(表示用に変換済みの値)と判定しました。二重に変換しないよう、変換はすべて「なし」にしてあります。</>,
+            <>This CSV was judged to contain scale values (values already transformed for display). To avoid transforming twice, all transforms are set to None.</>)}</div>}
           <div className="unmix-row">
             <label className="check" title={inst ? pick(`このサンプルは「${INSTRUMENT[inst] ?? inst}」と判定しました`, `This sample was judged to be "${INSTRUMENT[inst] ?? inst}"`) : undefined}><span>{lbl("機種の種類(arcsinh の cofactor)")}</span>
               <select aria-label={lbl("cofactor の既定")} value={cofactor} onChange={(e) => { setCofactor(e.target.value); void reclassify(e.target.value); }}>

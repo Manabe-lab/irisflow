@@ -8,7 +8,7 @@ const MODES: [string, string, string][] = [
   ["zebra", lbl("ゼブラ"), pick("等高線の間を交互に塗ります", "Fills alternate bands between the contours")],
   ["density", lbl("密度"), pick("密度を濃淡で表します", "Shows the density as light and dark shading")],
   ["dot", lbl("ドット"), pick("イベントを 1 つずつ点で描きます", "Draws each event as a dot")],
-  ["feature", lbl("パラメータで色分け"), pick("各点を、別のパラメータの強さで塗ります(Seurat の FeaturePlot、FlowJo の Heatmap Statistic)", "Colours each dot by the intensity of another parameter (Seurat's FeaturePlot, FlowJo's Heatmap Statistic)")],
+  ["feature", lbl("パラメータで色分け"), pick("各点を、別のパラメータの強さで塗ります(Seurat の FeaturePlot)", "Colours each dot by the intensity of another parameter (Seurat's FeaturePlot)")],
   ["pop", lbl("集団で色分け"), pick("イベントを灰色の点で描き、選んだ集団の細胞を集団ごとの色で重ねます。UMAP や t-SNE の地図で、ゲートで決めた集団がどこにあるかを見るのに使えます。選ぶと、集団の一覧とパレットが開きます。色が出るのは、この表示方法のプロットだけです", "Draws the events as grey dots and the cells of the chosen populations on top, one colour per population. On a UMAP or t-SNE map this shows where the gated populations lie. Choosing it opens the list of populations")],
 ];
 // what the coloured dots of "colour by population" can be drawn on
