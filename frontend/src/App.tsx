@@ -1571,6 +1571,9 @@ export function App({ me }: { me?: Me }) {
       { label: lbl("高度な解析(手順に沿って進める)"), disabled: !sample, title: pick("複数サンプルをまとめる、項目の選別とスケーリング、クラスタの結果と比較、バッチ補正", "Combining samples, choosing and scaling parameters, cluster results and comparison, batch correction"), run: () => setShowAdvanced(true) },
     ]],
     ["ヘルプ", [
+      // the manual is on GitHub, in the language of the screen; it opens in a new tab
+      { label: lbl("マニュアル(GitHub で開く)"), title: pick("マニュアルを新しいタブで開きます(インターネット接続が必要です)", "Opens the manual in a new tab (needs an internet connection)"),
+        run: () => { window.open(lang === "ja" ? "https://github.com/Manabe-lab/irisflow/blob/main/docs/manual/ja/README.md" : "https://github.com/Manabe-lab/irisflow/blob/main/docs/manual/README.md", "_blank", "noopener"); } },
       { label: lbl("キー操作の一覧…"), run: () => setShowHelp(true) },
     ]],
   ];

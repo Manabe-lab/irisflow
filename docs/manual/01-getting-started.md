@@ -111,3 +111,4 @@ To move an analysis to another computer together with its data, use **File ▸ S
 - Plot types, axis scaling and overlays: chapter 3.
 - Figures for a paper or a slide: chapter 9.
 - **Help ▸ Keyboard and mouse shortcuts…** lists the shortcuts.
+- **Help ▸ Manual (opens on GitHub)** opens this manual in a new tab, in the language of the screen.

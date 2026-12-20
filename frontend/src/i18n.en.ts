@@ -784,6 +784,7 @@ const BASE: Record<string, string> = {
   "中央値 (MFI)": "Median (MFI)",
   "(未入力)": "(none)",
   "ヘルプ": "Help",
+  "マニュアル(GitHub で開く)": "Manual (opens on GitHub)",
   "キー操作の一覧…": "Keyboard and mouse shortcuts\u2026",
   "キー操作の一覧": "Keyboard and mouse shortcuts",
   "最近使ったワークスペース": "Recent workspaces",
