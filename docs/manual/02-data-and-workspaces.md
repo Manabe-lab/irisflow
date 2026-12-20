@@ -15,7 +15,7 @@ where when you save.
 | An IrisFlow workspace (`.cwb`) | Reopens a saved analysis (2.5). |
 | An IrisFlow template (`.cwt`) | Applies its gates and axis settings to the sample on display (2.6). |
 | A ZIP made with **Save everything** | Unpacks the data and continues where the work was left. |
-| Workspaces and experiment files of other software | See chapter 12. |
+| Workspaces and experiment files of other software | See [chapter 12](12-exchange-with-other-software.md). |
 
 Opening more files adds them to the samples already open. The measured files are only read, never changed.
 

@@ -91,15 +91,22 @@ class Page:
         """Choose an option, by its text or its value, of the idx-th visible <select> (main screen: 1 = Y axis, 2 = X axis)."""
         await self.js("(()=>{const s=[...document.querySelectorAll('select')].filter(e=>e.offsetParent)[%d]; const o=[...s.options].find(o=>o.textContent===%s||o.value===%s); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,o.value); s.dispatchEvent(new Event('change',{bubbles:true})); return 1})()" % (idx, json.dumps(text), json.dumps(text)))
 
-    async def open_demo(self):
-        """File > Open / Add: the four synthetic files."""
+    async def axis(self, which, text):
+        """Choose a parameter (by its text or value) on the "x" or "y" axis of the main plot. The Y axis list is the
+        one that offers the histogram; the X axis list follows it."""
+        r = await self.js("(()=>{const a=[...document.querySelectorAll('select')].filter(e=>e.offsetParent); const y=a.findIndex(s=>[...s.options].some(o=>o.value==='__hist__')); const s=a[y+%d]; const o=[...s.options].find(o=>o.textContent===%s||o.value===%s); if(!o) return [...s.options].map(o=>o.textContent).join('|'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(s,o.value); s.dispatchEvent(new Event('change',{bubbles:true})); return 1})()" % (1 if which == "x" else 0, json.dumps(text), json.dumps(text)))
+        if r != 1: raise RuntimeError(f"{text} is not in the list: {r}")
+        await asyncio.sleep(1)
+
+    async def open_demo(self, folder=None, first="Control_1.fcs", count=4):
+        """File > Open / Add: the four synthetic files, or every FCS file of another folder."""
         await self.click(_L["file"], "button"); await self.click(_L["open"])
         await self.until("document.querySelector('.path-row input')!==null", 10)
-        await self.js("(()=>{const i=document.querySelector('.path-row input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,%s); i.dispatchEvent(new Event('input',{bubbles:true})); i.form.requestSubmit(); return 1})()" % json.dumps(str(DATA)))
-        await self.until("[...document.querySelectorAll('button.entry')].some(e=>e.textContent.includes('Control_1.fcs'))", 15)
-        await self.click(_L["addall"]); await self.until("document.querySelectorAll('.row.sample').length>=4", 30); await asyncio.sleep(2)
+        await self.js("(()=>{const i=document.querySelector('.path-row input'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,%s); i.dispatchEvent(new Event('input',{bubbles:true})); i.form.requestSubmit(); return 1})()" % json.dumps(str(folder or DATA)))
+        await self.until("[...document.querySelectorAll('button.entry')].some(e=>e.textContent.includes(%s))" % json.dumps(first), 15)
+        await self.click(_L["addall"]); await self.until("document.querySelectorAll('.row.sample').length>=%d" % count, 120); await asyncio.sleep(2)
         # the panels under the plot closed (the browser profile remembers them), so that the whole plot is in view
-        await self.js("[...document.querySelectorAll('button,summary')].filter(e=>e.offsetParent&&/^▾/.test(e.textContent.trim())&&e.textContent.length<60).forEach(e=>e.click())")
+        await self.js("[...document.querySelectorAll('button,summary')].filter(e=>e.offsetParent&&/^▾/.test(e.textContent.trim())&&e.textContent.trim().length>1&&e.textContent.length<60).forEach(e=>e.click())")
         await asyncio.sleep(0.8)
 
 
