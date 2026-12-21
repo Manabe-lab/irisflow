@@ -52,6 +52,10 @@ A step-by-step manual is in [docs/manual](docs/manual/README.md) (日本語: [do
 
 ## Install and run
 
+Ready-made packages for Windows and macOS (Apple silicon) are on the
+[Releases page](https://github.com/Manabe-lab/irisflow/releases/latest). They include Python and need nothing else;
+the features that use R are not part of them. To install from source:
+
 Requirements: Python 3.12, Node.js 18 or later (only to build the interface), Linux, macOS or Windows.
 
 ```bash
@@ -98,8 +102,7 @@ behind HTTPS if it is reachable from outside your network.
 
 ### Standalone packages (Windows / macOS)
 
-Packages that include Python and need no installation of anything else (R features are not included) are built on
-Linux:
+The packages on the Releases page are built on Linux:
 
 ```bash
 cd frontend && npm run build && cd ..
