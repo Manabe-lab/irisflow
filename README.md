@@ -42,7 +42,7 @@ diagnostic use.
 - Export of a sample or population as AnnData (`.h5ad`)
 
 **Exchange with other software**
-- Import: FlowJo workspace files (`.wsp`, `.flowjo`), BD FACSDiva experiments (XML)
+- Import: FlowJo workspace files (`.wsp`, `.flowjo`), BD FACSDiva experiments (XML), Gating-ML 2.0
 - Export: workspace, template and ACS files (`.wsp`, `.wspt`, `.acs`), Gating-ML 2.0
 
 The algorithms are the published implementations (see [Acknowledgements](#acknowledgements)); IrisFlow does not

@@ -11,12 +11,11 @@ programs read. This chapter lists what goes in and out, and how exact each route
 | In | FlowJo template (`.wspt`) | Gates, onto the sample on display |
 | In | FACSDiva experiment (`.xml`) | Gates, axis settings and compensation of every tube |
 | In | Gates recorded by FACSChorus inside its FCS files | Gates |
+| In | Gating-ML 2.0 (`.xml`) | Gates, onto the sample on display |
 | Out | FlowJo workspace (`.wsp`), template (`.wspt`), ACS (`.acs`) | Gates, axis settings, compensation, keywords, groups, statistics |
 | Out | Gating-ML 2.0 (`.xml`) | The gates of one sample |
 | Out | FCS, CSV | Events of a sample or a population |
 | Out | AnnData (`.h5ad`) | Events with transformed values, clusters, maps and gates, for single-cell tools |
-
-Reading a Gating-ML file is not available.
 
 ## 12.2 Opening a workspace of other software
 
@@ -116,6 +115,38 @@ The compensation matrix in use is written into the file, and the gates refer to 
 After writing, IrisFlow tests the events of the sample against the gates as written and reports every gate
 whose count differs from its own. Names are a second point: an id in Gating-ML cannot hold spaces or `+`, so
 such characters become `_`; the original name is kept inside the gate (`custom_info`).
+
+### Reading a Gating-ML file
+
+Display the sample that is to receive the gates, then choose the `.xml` file in **File ▸ Open / Add…** (or drop
+it on the window). A Gating-ML file names no data file, so its gates are added to the sample on display, like a
+template; use **Apply to group** to give them to the other samples. **Undo** takes the import back.
+
+| In the file | Becomes |
+|---|---|
+| RectangleGate of 1 or 2 dimensions | Range or rectangle gate in raw values. |
+| QuadrantGate | One range or rectangle gate for each quadrant. Two dividers with one value each become a quadrant gate. |
+| PolygonGate, EllipsoidGate (2 dimensions) on a logicle, arcsinh, log or linear scale | Polygon or ellipse gate. The axis of the parameter is set to the transformation of the file when it is not that already, as for a workspace. |
+| The same on a scale that cannot be matched: hyperlog, raw values on a parameter shown on a Biex or other non-linear axis, or a second transformation for one parameter | A polygon whose edges are cut into many short pieces. This is an approximation. The axis is left as it is. |
+| BooleanGate (and, or, not) of gates with the same parent | Boolean gate |
+| Boolean gates that use a complement or combine gates of different parents; gates on a ratio of two parameters; rectangles and ellipsoids of 3 or more dimensions | Left out and listed in the message, together with the gates under them |
+
+Compensation: when the gates refer to a matrix of the file, or to the matrix of the data file ("FCS"), the
+matrix of the sample is set to it and switched on, and the message says so. This also changes what the gates
+already on that sample count. A sample has one matrix, so when a file refers to several, the first is used and
+the gates on the others are left out. A gate the file defines on uncompensated values of a compensated
+detector reads the uncompensated values.
+
+For every gate taken as an approximation, IrisFlow tests the events of the sample against the gate as the
+file has it and reports the gates whose events differ. On a Biex axis the events beyond the top of the axis
+are shown at its end; a polygon of the file that reaches past the end does not count them.
+
+Names: the id of a gate is its name. Files written by IrisFlow keep the original names, and those are used.
+
+The import was tested with the compliance tests of the standard (47 files with the expected result for every
+event). The gates that are imported select exactly those events, with two exceptions: an ellipse written in
+raw values on a parameter shown on a log axis (taken as a polygon, 1 event of 13,367), and one quadrant with
+15 events whose value equals the divider once rounded to single precision, in which IrisFlow holds the events.
 
 ## 12.5 Events: FCS, CSV, h5ad
 

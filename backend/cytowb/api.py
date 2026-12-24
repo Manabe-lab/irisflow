@@ -645,6 +645,11 @@ class PathIn(BaseModel):
     path: str
 
 
+class WspIn(BaseModel):
+    path: str
+    sample_id: str | None = None  # a Gating-ML document names no data file: the sample its gates are added to
+
+
 class FlowJoSaveIn(BaseModel):
     path: str
     sample_id: str | None = None  # .wspt: the sample whose gates become the template
@@ -692,7 +697,7 @@ class ChorusIn(BaseModel):
     sample_ids: list[str] | None = None  # None = every open sample
 
 
-UPLOAD_TYPES = (".fcs", ".csv", ".cwb", ".cwt", ".wsp", ".wspt", ".flowjo", ".acs", ".zip", ".xml")  # .xml: a FACSDiva experiment
+UPLOAD_TYPES = (".fcs", ".csv", ".cwb", ".cwt", ".wsp", ".wspt", ".flowjo", ".acs", ".zip", ".xml")  # .xml: a FACSDiva experiment or a Gating-ML document
 UPLOAD_MAX = int(os.environ.get("CYTOWB_UPLOAD_MAX_GB", "8")) * 2**30
 
 
@@ -2394,14 +2399,40 @@ def create_app(engine: Engine | None = None, sess: session_mod.Session | None = 
         except Exception as e:  # FlowKit raises many kinds of errors on unusual workspaces
             raise HTTPException(400, tr(f".wsp を読めませんでした: {e}", f"Could not read the .wsp: {e}"))
 
+    @undoable
+    def apply_gatingml(path: str, sample_id: str | None) -> dict:
+        """The gates of a Gating-ML 2.0 document, added to one open sample (gatingml_import.py)."""
+        from . import gatingml_import
+
+        if not engine.samples:
+            raise HTTPException(400, tr("Gating-ML のゲートを取り込むサンプルがありません。FCS を先に開いてください", "There is no sample to import the Gating-ML gates into. Open an FCS file first"))
+        if sample_id is None or sample_id not in engine.samples:
+            raise HTTPException(400, tr("Gating-ML のゲートを取り込むサンプルを先に表示してください", "Display the sample to import the Gating-ML gates into first"))
+        before = engine.snapshot()
+        try:
+            result = gatingml_import.import_gatingml(engine, path, sample_id)
+        except Exception as e:  # FlowKit raises many kinds of errors on unusual documents
+            engine.restore(before)
+            raise HTTPException(400, tr(f"Gating-ML の文書を読めませんでした: {e}", f"Could not read the Gating-ML document: {e}"))
+        if not result["gates"]:
+            engine.restore(before)  # an axis or the matrix may have been set for a gate that was then left out
+            raise HTTPException(400, tr("この Gating-ML の文書から取り込めるゲートがありませんでした: ", "No gate of this Gating-ML document could be imported: ") + " / ".join(result["skipped"][:5]))
+        return {"source": "gatingml", "imported": [{"name": result["sample"], "gates": result["gates"]}], "skipped": result["skipped"], "unmatched": [],
+                "approximated": result["approximated"], "differing": result["differing"], "axes": result["axes"], "compensation": result["compensation"],
+                "opened": [], "absent": [], "hint": None, **engine.describe()}
+
     @app.post("/api/wsp/import")
     @locked
-    def import_wsp(body: PathIn):
+    def import_wsp(body: WspIn):
         """Gates, axis transforms and compensation from a FlowJo workspace (.wsp of FlowJo 10, .flowjo of FlowJo 11),
-        for the samples that are open."""
+        for the samples that are open. A Gating-ML 2.0 document (.xml) gives its gates to the sample `sample_id`."""
         path = user_path(body.path)
         if not os.path.isfile(path):
             raise HTTPException(404, "file not found")
+        from . import gatingml_import
+
+        if gatingml_import.is_gatingml(path):
+            return apply_gatingml(path, body.sample_id)
         flowjo11 = fj11_mod.is_workbench(path)  # FlowJo 11 (.flowjo); otherwise the XML workspace of FlowJo 10
         diva = not flowjo11 and diva_mod.is_diva(path)  # the XML of a FACSDiva experiment
         label = ".flowjo" if flowjo11 else tr("FACSDiva の XML", "FACSDiva XML") if diva else ".wsp"
@@ -3130,7 +3161,7 @@ def create_app(engine: Engine | None = None, sess: session_mod.Session | None = 
         $CYTOWB_UPLOAD_DIR (default ~/Irisflow/uploads). The same name with the same content is the same file; another content gets a numbered name."""
         safe = "".join(ch if ch.isalnum() or ch in "-_+ ." else "_" for ch in Path(name).name).strip(". ")
         if not safe or Path(safe).suffix.lower() not in UPLOAD_TYPES:
-            raise HTTPException(400, tr("FCS・CSV・ワークスペース(.cwb)・テンプレート(.cwt)・.wsp・.flowjo・FACSDiva の実験(.xml)だけをアップロードできます", "Only FCS, CSV, workspaces (.cwb), templates (.cwt), .wsp, .flowjo and FACSDiva experiments (.xml) can be uploaded"))
+            raise HTTPException(400, tr("FCS・CSV・ワークスペース(.cwb)・テンプレート(.cwt)・.wsp・.flowjo・FACSDiva の実験(.xml)・Gating-ML(.xml)だけをアップロードできます", "Only FCS, CSV, workspaces (.cwb), templates (.cwt), .wsp, .flowjo, FACSDiva experiments (.xml) and Gating-ML (.xml) can be uploaded"))
         folder = upload_dir()
         folder.mkdir(parents=True, exist_ok=True)
         size = int(request.headers.get("content-length") or -1)

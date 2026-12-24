@@ -115,6 +115,14 @@ const countsNote = (c?: { checked: number; equal: number; differ: { sample: stri
     + (source === "diva" ? pick("FACSDiva の XML の形式は公開されていないので、少数の差が出ることがあります(CytoML の読み方に合わせています)", "The FACSDiva XML format is not published, so small differences can occur (it is read the way CytoML reads it)")
       : pick("FlowJo 11 は多角形・楕円・傾いた四分割を表示の升目に丸めて数えるため、差が出ます(IrisFlow はイベントの正確な位置で判定します)", "FlowJo 11 rounds polygons, ellipses and tilted quadrants to the cells of the plot when it counts, so differences occur (IrisFlow tests the exact position of an event)"));
 };
+// what the import of a Gating-ML document did besides adding the gates, as sentences for the notice
+const gatingmlImportRemarks = (res: { approximated?: number; axes?: string[]; compensation?: string | null }): string => {
+  const out: string[] = [];
+  if (res.axes?.length) out.push(pick(`文書の変換に合わせて ${res.axes.join("、")} の軸を変えました。`, `The ${res.axes.length === 1 ? "axis" : "axes"} of ${res.axes.join(", ")} ${res.axes.length === 1 ? "was" : "were"} set to the transformation of the document. `));
+  if (res.compensation) out.push(pick(`このサンプルの補正行列を、文書が指定する行列(${res.compensation})に変えました。`, `The compensation matrix of this sample was set to the one the document specifies (${res.compensation}). `));
+  if (res.approximated) out.push(pick(`${res.approximated} 個は、ここの軸に合わない形のため、辺を細かく分けた多角形として取り込みました。`, `${res.approximated} ${res.approximated === 1 ? "gate does" : "gates do"} not fit the axes here and ${res.approximated === 1 ? "was" : "were"} taken as ${res.approximated === 1 ? "a polygon" : "polygons"} with finely divided edges. `));
+  return out.join("");
+};
 const wsName = (source?: string) => (source === "diva" ? pick("FACSDiva の実験", "FACSDiva experiment") : pick("FlowJo のワークスペース", "FlowJo workspace"));
 const EXPORT_NOTE = pick("FCS は元ファイルと同じ値(補正前)で、補正行列を引き継ぎます。CSV は線形値(補正を掛けていればその値)です", "FCS keeps the values of the original file (uncompensated) and carries the compensation matrix over. CSV holds linear values (compensated values when compensation is applied)");
 const winOf = (e: { currentTarget: EventTarget }) => (e.currentTarget as HTMLElement).ownerDocument?.defaultView ?? window;
@@ -765,10 +773,15 @@ export function App({ me }: { me?: Me }) {
           last = res.samples[res.samples.length - 1]?.id ?? last;
         } else if (low.endsWith(".wsp") || low.endsWith(".flowjo") || low.endsWith(".xml")) {
           try {
-            const res = await api.importWsp(path);
+            const res = await api.importWsp(path, low.endsWith(".xml") ? ((await api.state()).samples.find((o) => o.id === (last || sid)) ?? (await api.state()).samples[0])?.id ?? null : null);
             setApp({ samples: res.samples, transforms: res.transforms, synced: res.synced, groups: res.groups, unresolved: res.unresolved });
             added += res.opened?.length ?? 0;
             const ng = res.imported.reduce((a, s) => a + s.gates, 0);
+            if (res.source === "gatingml") {
+              wspNote = pick(`。Gating-ML の文書 ${f.name} から ${res.imported[0].name} に ${ng} 個のゲートを取り込みました。${gatingmlImportRemarks(res)}`, `. Imported ${plural(ng, "gate")} into ${res.imported[0].name} from the Gating-ML document ${f.name}. ${gatingmlImportRemarks(res)}`);
+              skipped.push(...res.skipped.slice(0, 3), ...(res.differing ?? []).slice(0, 2));
+              continue;
+            }
             wspNote = ng ? pick(`。${wsName(res.source)} ${f.name} から ${res.imported.length} サンプルに ${ng} 個のゲートを取り込みました`, `. Imported ${plural(ng, "gate")} into ${plural(res.imported.length, "sample")} from the ${wsName(res.source)} ${f.name}`)
               : pick(`。${wsName(res.source)} ${f.name} にはゲートが 1 つも入っていません(${res.imported.length} サンプルに軸の変換と補正行列だけを取り込みました)`, `. The ${wsName(res.source)} ${f.name} contains no gates (only the axis transforms and compensation matrices were imported into ${plural(res.imported.length, "sample")})`);
             if (res.unmatched.length) wspNote += pick(`。開いていないサンプル ${res.unmatched.length} 件は飛ばしました`, `. ${plural(res.unmatched.length, "sample")} of the workspace ${res.unmatched.length === 1 ? "is" : "are"} not open and ${res.unmatched.length === 1 ? "was" : "were"} skipped`);
@@ -880,10 +893,17 @@ export function App({ me }: { me?: Me }) {
         return;
       }
       if (kind === "wsp") {
-        const res = await api.importWsp(path);
+        const res = await api.importWsp(path, /\.xml$/i.test(path) ? sample?.id ?? null : null);
         setApp({ samples: res.samples, transforms: res.transforms, synced: res.synced, groups: res.groups, unresolved: res.unresolved });
         setRev((r) => r + 1);
         const n = res.imported.reduce((a, s) => a + s.gates, 0);
+        if (res.source === "gatingml") {
+          setNotice(pick(`Gating-ML の文書から ${res.imported[0].name} に ${n} 個のゲートを取り込みました。${gatingmlImportRemarks(res)}`, `Imported ${plural(n, "gate")} into ${res.imported[0].name} from the Gating-ML document. ${gatingmlImportRemarks(res)}`));
+          const notes = [...res.skipped, ...(res.differing ?? [])];
+          if (notes.length) setError(pick(`取り込めなかったもの・件数が変わるもの(${notes.length}): ${notes.slice(0, 5).join(" / ")}${notes.length > 5 ? ` ほか ${notes.length - 5} 件` : ""}`, `Not imported, or counted differently (${notes.length}): ${notes.slice(0, 5).join(" / ")}${notes.length > 5 ? ` and ${notes.length - 5} more` : ""}`));
+          else setError(null);  // what an earlier import left out is not about this one
+          return;
+        }
         if (!sid && res.samples.length) setSid(res.samples[0].id);
         const text = pick(`${res.opened?.length ? `ワークスペースが指している FCS を ${res.opened.length} 個開きました。` : ""}${n ? `${wsName(res.source)}から ${res.imported.length} サンプル・${n} 個のゲートと軸の変換・補正行列を取り込みました` : `この${wsName(res.source)}には、ゲートが 1 つも入っていません。${res.imported.length} サンプルに、軸の変換と補正行列だけを取り込みました`}`,
           `${res.opened?.length ? `Opened the ${plural(res.opened.length, "FCS file")} the workspace points to. ` : ""}${n ? `Imported ${plural(res.imported.length, "sample")} with ${plural(n, "gate")}, the axis transforms and the compensation matrices from the ${wsName(res.source)}` : `This ${wsName(res.source)} contains no gates. Only the axis transforms and compensation matrices were imported into ${plural(res.imported.length, "sample")}`}`)
@@ -1506,7 +1526,7 @@ export function App({ me }: { me?: Me }) {
   const applyGroupTip = pick(`このサンプルのゲートを、左で選んでいるグループ「${curGroup}」の全サンプルへコピーします(各サンプルで個別に変えた形も置き換えます)`, `Copies the gates of this sample to all samples of the group selected on the left, "${curGroup}" (shapes changed on individual samples are replaced too)`);
   const topMenus: [string, MenuItem[]][] = [
     ["ファイル", [
-      { label: lbl("開く / 追加…"), title: pick("FCS・CSV・フォルダ・ワークスペース(.cwb)・テンプレート(.cwt)・FlowJo のワークスペース(.wsp、FlowJo 11 の .flowjo)/ テンプレート(.wspt)/ ACS(.acs)・まとめて保存した ZIP を開きます", "Opens FCS, CSV, folders, workspaces (.cwb), templates (.cwt), FlowJo workspaces (.wsp, FlowJo 11 .flowjo) / templates (.wspt) / ACS (.acs), and ZIP files made with Save everything"), run: () => setPicker("open") },
+      { label: lbl("開く / 追加…"), title: pick("FCS・CSV・フォルダ・ワークスペース(.cwb)・テンプレート(.cwt)・FlowJo のワークスペース(.wsp、FlowJo 11 の .flowjo)/ テンプレート(.wspt)/ ACS(.acs)・Gating-ML 2.0(.xml、表示中のサンプルにゲートを足します)・まとめて保存した ZIP を開きます", "Opens FCS, CSV, folders, workspaces (.cwb), templates (.cwt), FlowJo workspaces (.wsp, FlowJo 11 .flowjo) / templates (.wspt) / ACS (.acs), Gating-ML 2.0 (.xml; its gates are added to the sample on display), and ZIP files made with Save everything"), run: () => setPicker("open") },
       ...(recent.length ? [{ label: lbl("最近使ったワークスペース"), title: pick("このブラウザで最近開いた・保存したワークスペース(.cwb)です。選ぶと、いまのワークスペースを閉じてそれを開きます", "The workspaces (.cwb) opened or saved last in this browser. Choosing one closes the current workspace and opens it"),
         sub: recent.map((path) => ({ label: path.split(/[\\/]/).pop() ?? path, title: path, run: () => {
           if (app?.samples.length && !window.confirm(pick(`いまのワークスペースを閉じて、${path} を開きます。保存していない変更は自動保存に残ります。よろしいですか?`, `Close the current workspace and open ${path}? Unsaved changes stay in the autosave.`))) return;
