@@ -116,8 +116,9 @@ const countsNote = (c?: { checked: number; equal: number; differ: { sample: stri
       : pick("FlowJo 11 は多角形・楕円・傾いた四分割を表示の升目に丸めて数えるため、差が出ます(IrisFlow はイベントの正確な位置で判定します)", "FlowJo 11 rounds polygons, ellipses and tilted quadrants to the cells of the plot when it counts, so differences occur (IrisFlow tests the exact position of an event)"));
 };
 // what the import of a Gating-ML document did besides adding the gates, as sentences for the notice
-const gatingmlImportRemarks = (res: { approximated?: number; axes?: string[]; compensation?: string | null }): string => {
+const gatingmlImportRemarks = (res: { approximated?: number; axes?: string[]; compensation?: string | null; replaced?: number }): string => {
   const out: string[] = [];
+  if (res.replaced) out.push(pick(`うち ${res.replaced} 個は、同じ名前のゲートを置き換えました。`, `${res.replaced} of them replaced ${res.replaced === 1 ? "the gate" : "gates"} of the same name. `));
   if (res.axes?.length) out.push(pick(`文書の変換に合わせて ${res.axes.join("、")} の軸を変えました。`, `The ${res.axes.length === 1 ? "axis" : "axes"} of ${res.axes.join(", ")} ${res.axes.length === 1 ? "was" : "were"} set to the transformation of the document. `));
   if (res.compensation) out.push(pick(`このサンプルの補正行列を、文書が指定する行列(${res.compensation})に変えました。`, `The compensation matrix of this sample was set to the one the document specifies (${res.compensation}). `));
   if (res.approximated) out.push(pick(`${res.approximated} 個は、ここの軸に合わない形のため、辺を細かく分けた多角形として取り込みました。`, `${res.approximated} ${res.approximated === 1 ? "gate does" : "gates do"} not fit the axes here and ${res.approximated === 1 ? "was" : "were"} taken as ${res.approximated === 1 ? "a polygon" : "polygons"} with finely divided edges. `));

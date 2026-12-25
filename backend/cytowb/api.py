@@ -2417,7 +2417,7 @@ def create_app(engine: Engine | None = None, sess: session_mod.Session | None = 
         if not result["gates"]:
             engine.restore(before)  # an axis or the matrix may have been set for a gate that was then left out
             raise HTTPException(400, tr("この Gating-ML の文書から取り込めるゲートがありませんでした: ", "No gate of this Gating-ML document could be imported: ") + " / ".join(result["skipped"][:5]))
-        return {"source": "gatingml", "imported": [{"name": result["sample"], "gates": result["gates"]}], "skipped": result["skipped"], "unmatched": [],
+        return {"source": "gatingml", "imported": [{"name": result["sample"], "gates": result["gates"]}], "replaced": result["replaced"], "skipped": result["skipped"], "unmatched": [],
                 "approximated": result["approximated"], "differing": result["differing"], "axes": result["axes"], "compensation": result["compensation"],
                 "opened": [], "absent": [], "hint": None, **engine.describe()}
 

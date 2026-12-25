@@ -122,6 +122,10 @@ Display the sample that is to receive the gates, then choose the `.xml` file in 
 it on the window). A Gating-ML file names no data file, so its gates are added to the sample on display, like a
 template; use **Apply to group** to give them to the other samples. **Undo** takes the import back.
 
+A gate of the sample that has the same name under the same parent is replaced by the gate of the file. The
+gates under it, the boolean gates that use it, its statistics and its colour are kept. The replaced gate becomes
+this sample's own gate, as when a gate is edited on one sample.
+
 | In the file | Becomes |
 |---|---|
 | RectangleGate of 1 or 2 dimensions | Range or rectangle gate in raw values. |

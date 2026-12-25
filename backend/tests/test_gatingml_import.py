@@ -197,6 +197,39 @@ def test_round_trip_of_an_exported_document(engine, tmp_path):
 
 
 @needs_ref
+def test_a_gate_of_the_same_name_is_replaced(engine):
+    """A second import puts every gate in the place of the one of the same name under the same parent: the same ids
+    and counts, nothing doubled. What hangs on a replaced gate stays, and a gate with copies in another sample
+    becomes this sample's own."""
+    from cytowb.engine import Gate
+
+    s = engine.add_sample(str(REF / "data1.fcs"))
+    doc = str(REF / "gml/gml_all_gates.xml")
+    first = import_gatingml(engine, doc, s.id)
+    assert first["replaced"] == 0
+    ids = list(s.gates)
+    counts = {i: engine.count(s, i) for i in ids}
+    rect = next(g for g in s.gates.values() if g.name == "Rectangle1")
+    other = engine.add_sample(str(REF / "data1.fcs"))
+    engine.add_gate(other.id, rect.model_copy(update={"id": "copy00000001"}))  # a copy of the gate in another sample (same lineage)
+    assert engine._linked(s, rect)
+    engine.update_gate(s.id, rect.id, vertices=[[v[0] * 0.5, v[1] * 0.5] for v in rect.vertices], color="#123456")
+    s.gates[rect.id] = s.gates[rect.id].model_copy(update={"detached": False})
+    child = engine.add_gate(s.id, Gate(name="child", kind="range", x_channel="FSC-H", vertices=[[0, 0], [100, 0]], parent_id=rect.id))
+    assert engine.count(s, rect.id) != counts[rect.id]
+    second = import_gatingml(engine, doc, s.id)
+    assert second["gates"] == first["gates"] and second["replaced"] == first["gates"] and second["skipped"] == first["skipped"]
+    assert list(s.gates) == [*ids, child.id] and s.gates[child.id].parent_id == rect.id
+    assert {i: engine.count(s, i) for i in ids} == counts
+    now = s.gates[rect.id]
+    assert now.color == "#123456" and now.detached and now.lineage_id == rect.lineage_id
+    assert other.gates["copy00000001"].vertices == rect.vertices  # the copy in the other sample is not touched
+    # a document with one gate replaces that gate only
+    third = import_gatingml(engine, str(REF / "gml/gml_rect1_gate.xml"), s.id)
+    assert third["gates"] == 1 and third["replaced"] == 1 and list(s.gates) == [*ids, child.id]
+
+
+@needs_ref
 def test_import_through_the_api(engine):
     client = TestClient(create_app(engine))
     assert client.post("/api/wsp/import", json={"path": str(REF / "gml/gml_poly1_gate.xml")}).status_code == 400  # no sample yet
@@ -208,6 +241,9 @@ def test_import_through_the_api(engine):
     body = r.json()
     assert body["source"] == "gatingml" and body["imported"] == [{"name": s.name, "gates": 25}] and len(body["skipped"]) == 24
     assert len(body["samples"][0]["gates"]) == 25
+    r = client.post("/api/wsp/import", json={"path": str(REF / "gml/gml_all_gates.xml"), "sample_id": s.id})
+    assert r.json()["replaced"] == 25 and len(r.json()["samples"][0]["gates"]) == 25  # the same names: replaced, not doubled
+    assert client.post("/api/undo").status_code == 200 and len(s.gates) == 25
     assert client.post("/api/undo").status_code == 200 and not s.gates
     # a document of which nothing can be taken changes nothing
     before = engine.snapshot()

@@ -46,6 +46,10 @@ Names: the id of a gate is its name. A document written by this app keeps the na
 (gatingml.py); a <name> element anywhere inside the custom_info of a gate is used when present. Cytobank writes
 one too (CytoML's parse.gateInfo reads it the same way), but its other conventions (gates tailored to one file,
 populations as boolean gates) are not read here, and no Cytobank file has been tried.
+
+A gate of the sample with the same name under the same parent is replaced, not doubled: the new definition takes
+its place and its id, so its children, the boolean gates that use it, its statistics and its colour stay. Like a
+gate edited on one sample it becomes this sample's own (detached from its copies in the other samples).
 """
 
 from __future__ import annotations
@@ -347,7 +351,7 @@ class _Reader:
 
 
 def import_gatingml(engine: Engine, path: str, sample_id: str) -> dict:
-    """Returns {"gates", "skipped", "approximated", "differing", "axes", "compensation", "sample"}.
+    """Returns {"gates", "replaced", "skipped", "approximated", "differing", "axes", "compensation", "sample"}.
     Raises ValueError when the document cannot be read; nothing is changed then."""
     load_flowkit()
     import flowkit as fk
@@ -377,7 +381,23 @@ def import_gatingml(engine: Engine, path: str, sample_id: str) -> dict:
     compensation = r.choose_matrix([it[3] for it in items])
     ids: dict[tuple, str] = {}  # key -> our gate id
     quads: dict[tuple, dict[str, Gate]] = {}  # (path, QuadrantGate id) -> {quadrant id: gate} of a plain 2 x 2 quadrant gate
-    skipped, left_out, n = [], set(), 0
+    skipped, left_out, n, replaced = [], set(), 0, 0
+    used: set[str] = set()  # our gates this import made or replaced: none of them is replaced by a later gate of the document
+
+    def place(gate: Gate) -> Gate:
+        """Adds the gate, or puts it in the place of the sample's gate of the same name under the same parent. The
+        replaced gate keeps its id, so its children, the boolean gates that use it, its statistics and its colour
+        stay; like a gate edited on one sample, it stops following its copies in the other samples."""
+        nonlocal replaced
+        old = next((o for o in sample.gates.values() if o.id not in used and o.name == gate.name and o.parent_id == gate.parent_id), None)
+        if old is None:
+            return engine.add_gate(sample.id, gate)
+        new = gate.model_copy(update={"id": old.id, "lineage_id": old.lineage_id, "color": old.color, "stat_nodes": old.stat_nodes,
+                                      "detached": old.detached or bool(engine._linked(sample, old))})
+        engine.add_gate(sample.id, new)  # checks it; the same id takes the old gate's place
+        sample.invalidate(new.id)
+        replaced += 1
+        return new
 
     def plain_quad(g) -> dict[str, int] | None:
         """{quadrant id: FlowJo number} when the QuadrantGate is two dividers with one value each and its four quadrants."""
@@ -457,12 +477,13 @@ def import_gatingml(engine: Engine, path: str, sample_id: str) -> dict:
                 continue
             try:
                 gate, check = build(key, parent, gid, g, q)
-                engine.add_gate(sample.id, gate)
+                gate = place(gate)
             except (ValueError, KeyError) as e:
                 skipped.append(tr(f"{name}({e})", f"{name} ({e})"))
                 left_out.add(key)
                 continue
             ids[key] = gate.id
+            used.add(gate.id)
             n += 1
             if check is not None:
                 r.compare(g, gate, check)
@@ -471,5 +492,5 @@ def import_gatingml(engine: Engine, path: str, sample_id: str) -> dict:
                 skipped.append(tr(f"{names.get(gid, gid)}(参照しているゲートが文書にありません)", f"{names.get(gid, gid)} (it refers to a gate that is not in the document)"))
             break
         todo = later
-    return {"gates": n, "skipped": skipped, "approximated": len(r.approximated), "differing": r.differing,
+    return {"gates": n, "replaced": replaced, "skipped": skipped, "approximated": len(r.approximated), "differing": r.differing,
             "axes": sorted(r.claimed), "compensation": compensation, "sample": sample.name}

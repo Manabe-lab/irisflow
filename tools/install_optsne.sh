@@ -11,5 +11,6 @@ git clone -q https://github.com/omiq-ai/Multicore-opt-SNE "$DIR/repo"
 git -C "$DIR/repo" checkout -q "$COMMIT"
 sed -i 's/                         self.cmake_args or "--",/                         *([self.cmake_args] if self.cmake_args else []),/' "$DIR/repo/setup.py"
 grep -q 'if self.cmake_args else \[\]' "$DIR/repo/setup.py"
-"$PY" -m pip install "$DIR/repo"
+# CMake 4 refuses the old minimum version this source declares; this tells it to configure anyway (older CMake ignores it).
+CMAKE_POLICY_VERSION_MINIMUM=3.5 "$PY" -m pip install "$DIR/repo"
 "$PY" -c "from MulticoreTSNE import MulticoreTSNE; MulticoreTSNE(); print('opt-SNE: installed')"
